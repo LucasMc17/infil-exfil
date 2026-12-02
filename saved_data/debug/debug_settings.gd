@@ -19,6 +19,8 @@ enum AmmoMode {
 @export var unlimited_mp := false
 ## When set to true, units have unlimited action points.
 @export var unlimited_ap := false
+## When set to true, all enemy units are revealed.
+@export var reveal_all := false
 
 @export_group("Convenience")
 ## Adjusts the game time scale for faster debugging.

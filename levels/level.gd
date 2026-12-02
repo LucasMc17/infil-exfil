@@ -102,6 +102,9 @@ var allow_inputs : bool:
 @onready var _soundscape : Soundscape = %Soundscape
 
 static func test_player_awareness(enemy : EnemyUnit) -> void:
+	if DebugSettings.CURRENT.reveal_all:
+		enemy.awareness.player_aware = true
+		return
 	var zone = current.nav_system.get_zone_from_position(enemy.board_position)
 	for player in current.live_friendlies:
 		if zone:

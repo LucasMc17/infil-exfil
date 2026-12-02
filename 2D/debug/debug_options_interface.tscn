@@ -59,3 +59,11 @@ step = 0.1
 value = 1.0
 suffix = "x"
 custom_arrow_step = 0.5
+
+[node name="RevealAll" type="Label" parent="Panel/GridContainer" unique_id=729805851]
+layout_mode = 2
+text = "Reveal Whole Map"
+
+[node name="RevealAllCheck" type="CheckBox" parent="Panel/GridContainer" unique_id=307749389]
+unique_name_in_owner = true
+layout_mode = 2
