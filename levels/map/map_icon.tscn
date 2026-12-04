@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ruio5rp8ve1s"]
+
+[ext_resource type="Texture2D" uid="uid://dao0xqlwqy5d6" path="res://icon.svg" id="1_ip74a"]
+[ext_resource type="Script" uid="uid://7lo0e52aoyjj" path="res://levels/map/map_icon.gd" id="2_yvx1c"]
+
+[node name="MapIcon" type="Sprite2D" unique_id=1915320886]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_ip74a")
+script = ExtResource("2_yvx1c")

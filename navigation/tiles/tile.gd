@@ -3,6 +3,14 @@
 class_name Tile
 extends Resource 
 
+enum MapTile {
+	FLOOR,
+	WALL,
+	CORNER,
+	PASSAGE,
+	DEAD_END
+}
+
 ## The name of the tile type.
 @export var name : String
 ## Boolean representing whether or not the tile is navigable.
@@ -13,6 +21,8 @@ extends Resource
 @export var viable_neighbors : Array[TileConnection] = []
 ## The directions on which a debug wall should be automatically added for this tile during the BuildDebugWalls editor script.
 @export_flags("Front", "Back", "Right", "Left", "Floor") var walled_sides : int = 16
+## The map tile that this space should be represented with on the map scene.
+@export var map_tile : MapTile
 
 ## Returns a dictionary of relative positions to which this tile should connect.
 func get_viable_connections(position : Vector3i, basis : Basis) -> Dictionary[Vector3i, bool]:
