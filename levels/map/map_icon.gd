@@ -3,11 +3,18 @@
 class_name MapIcon
 extends Sprite2D
 
-enum MapIconType {
+const SCENE_UID = 'uid://ruio5rp8ve1s'
+
+enum Type {
 	LADDER_UP,
 	LADDER_DOWN,
 	ALARM
 }
+
+static func new_icon(pos : Vector2i, type : Type) -> MapIcon:
+	var icon = load(SCENE_UID).instantiate()
+	icon.position = pos * 64 - Vector2i(32, 32)
+	return icon
 
 
 # Called when the node enters the scene tree for the first time.

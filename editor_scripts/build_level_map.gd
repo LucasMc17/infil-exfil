@@ -8,11 +8,14 @@ var floor_map : Dictionary[int, Array]
 var lowest_floor : int
 var highest_floor : int
 var tileset : TileSet
+var map : Map
 
 var ladder_tile : Tile
 var alarm_tile : Tile
 
 func _run() -> void:
+	alarm_tile = load("uid://b73x4ovcpyxvf")
+	ladder_tile = load("uid://btv5bvtvjfvyg")
 	var level = EditorInterface.get_edited_scene_root()
 	if level is not Level:
 		printerr("No level selected.")
@@ -20,16 +23,12 @@ func _run() -> void:
 	_split_point_map_by_floor(level.nav_map)
 	tileset = load('uid://dsx8wthmyrtkx')
 	
-	var map = Map.new()
-	print(lowest_floor, highest_floor)
-	print(range(lowest_floor, highest_floor + 1))
+	map = Map.new()
+	map.name = "Map"
 
 	for i in range(lowest_floor, highest_floor + 1):
-		print("build floor " + str(i))
 		if floor_map.has(i):
-			var layer = _build_single_floor(floor_map[i], i)
-			map.add_child(layer)
-			layer.owner = map
+			_build_single_floor(floor_map[i], i)
 
 	var new_scene_path = level.scene_file_path.get_base_dir() + '/map/map.tscn'
 
@@ -55,10 +54,8 @@ func _split_point_map_by_floor(nav_map : NavigableGridMap) -> void:
 	for point : GridPoint in nav_map.point_map_by_grid_coords.values():
 		var y = point.position.y
 		if y < lowest_floor:
-			print("new lowest floor: ", str(y))
 			lowest_floor = y
 		if y > highest_floor:
-			print("new highest floor: ", str(y))
 			highest_floor = y
 		if floor_map.has(y):
 			floor_map[y].append(point)
@@ -68,27 +65,28 @@ func _split_point_map_by_floor(nav_map : NavigableGridMap) -> void:
 
 func _get_tile_transform_flag_from_basis(basis : Basis) -> Variant:
 	var degs = round(rad_to_deg(basis.orthonormalized().get_euler().y))
-	print(degs)
 	if degs == 90.0:
-		# print('90')
 		return TileSetAtlasSource.TRANSFORM_FLIP_V | TileSetAtlasSource.TRANSFORM_TRANSPOSE
 	if degs == 180.0:
-		# print('180')
 		return 0
 	if degs == -90.0:
-		# print('-90')
 		return TileSetAtlasSource.TRANSFORM_FLIP_H | TileSetAtlasSource.TRANSFORM_TRANSPOSE
-	# print('0')
 	return TileSetAtlasSource.TRANSFORM_FLIP_H | TileSetAtlasSource.TRANSFORM_FLIP_V
 	
 
 
-func _build_single_floor(points : Array, index : int) -> MapLayer:
+func _build_single_floor(points : Array, index : int) -> void:
+	var icon_index := 0
 	var layer := MapLayer.new()
 	layer.tile_set = tileset
 	layer.name = "Floor" + str(index)
+	map.add_child(layer)
+	layer.owner = map
 	for point : GridPoint in points:
-		layer.set_cell(Vector2i(point.position.x, point.position.z), 2, _get_map_tile_from_nav_tile(point.tile), _get_tile_transform_flag_from_basis(point.basis))
-		if point.tile is Ladder or point.tile is Alarm:
-
-	return layer
+		layer.set_cell(Vector2i(point.position.x - 1, point.position.z - 1), 2, _get_map_tile_from_nav_tile(point.tile), _get_tile_transform_flag_from_basis(point.basis))
+		if point.tile == ladder_tile or point.tile == alarm_tile:
+			var icon = MapIcon.new_icon(Vector2i(point.position.x, point.position.z), MapIcon.Type.LADDER_UP)
+			icon.name = "MapIcon" + str(icon_index)
+			layer.add_child(icon)
+			icon.owner = map
+			icon_index += 1

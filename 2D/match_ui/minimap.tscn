@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://2mxslfgth18s"]
+
+[ext_resource type="Theme" uid="uid://bqwn1afp4f6mj" path="res://assets/themes/minimap.tres" id="1_v4mla"]
+[ext_resource type="Script" uid="uid://b7uui781gj8so" path="res://2D/match_ui/minimap.gd" id="2_8ly8t"]
+
+[node name="Minimap" type="MarginContainer" unique_id=2089860789]
+offset_right = 524.0
+offset_bottom = 314.0
+theme = ExtResource("1_v4mla")
+script = ExtResource("2_8ly8t")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=855609714]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="PanelContainer" unique_id=1771757250]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="PanelContainer/SubViewportContainer" unique_id=1525111941]
+unique_name_in_owner = true
+handle_input_locally = false
+size = Vector2i(480, 270)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="PanelContainer/SubViewportContainer/SubViewport" unique_id=1177520548]
+unique_name_in_owner = true
+ignore_rotation = false
+zoom = Vector2(0.5, 0.5)

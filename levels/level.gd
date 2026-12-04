@@ -11,6 +11,8 @@ static var current : Level
 var enemy_awareness := EnemyTeamAwarenessModule.new()
 ## The alarm system for this level.
 var alarm := Alarm.new()
+## the map of this level.
+var map : Map
 
 ## Boolean tracking whether or not it is currently the player's turn.
 var is_player_turn := true
@@ -128,6 +130,7 @@ static func test_player_awareness(enemy : EnemyUnit) -> void:
 
 func _ready() -> void:
 	if !Engine.is_editor_hint():
+		map = load(scene_file_path.get_base_dir() + "/map/map.tscn").instantiate()
 		nav_system.visible = false
 		Events.skill_armed.connect(_on_skill_armed)
 		Events.skill_disarmed.connect(_on_skill_disarmed)

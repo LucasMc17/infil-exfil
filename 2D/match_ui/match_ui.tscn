@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dqltuiiqj5y2u" path="res://2D/match_ui/active_unit_options.tscn" id="2_aurpg"]
 [ext_resource type="PackedScene" uid="uid://cysw2duco05tc" path="res://2D/match_ui/armed_skill_ui/armed_skill_ui.tscn" id="3_rcsim"]
 [ext_resource type="PackedScene" uid="uid://iut3hv0ew1s5" path="res://2D/match_ui/movement_hint.tscn" id="4_8uh2s"]
+[ext_resource type="PackedScene" uid="uid://2mxslfgth18s" path="res://2D/match_ui/minimap.tscn" id="5_xcei4"]
 
 [node name="MatchUi" type="Control" unique_id=1837896508]
 layout_mode = 3
@@ -49,6 +50,11 @@ offset_left = -121.0
 offset_top = -208.0
 offset_right = 124.0
 offset_bottom = -101.0
+
+[node name="Minimap" parent="TurnUi" unique_id=2089860789 instance=ExtResource("5_xcei4")]
+layout_mode = 1
+offset_right = 204.0
+offset_bottom = 134.0
 
 [node name="SkillUi" type="Control" parent="." unique_id=1696624923]
 unique_name_in_owner = true

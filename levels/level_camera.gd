@@ -29,6 +29,7 @@ func _process(_delta: float) -> void:
 	if target:
 		_lerp_target = target.global_position
 	global_position = lerp(global_position, _lerp_target, 0.15)
+	
 
 
 ## Jump the camera to a specific point in 3D space.
