@@ -23,6 +23,8 @@ enum MapTile {
 @export_flags("Front", "Back", "Right", "Left", "Floor") var walled_sides : int = 16
 ## The map tile that this space should be represented with on the map scene.
 @export var map_tile : MapTile
+## The icon, if any, to be shown on the map at this tile's position.
+@export var map_icon : Texture2D
 
 ## Returns a dictionary of relative positions to which this tile should connect.
 func get_viable_connections(position : Vector3i, basis : Basis) -> Dictionary[Vector3i, bool]:

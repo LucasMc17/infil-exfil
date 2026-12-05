@@ -90,8 +90,8 @@ func _build_single_floor(points : Array, index : int) -> void:
 	layer.owner = map
 	for point : GridPoint in points:
 		layer.set_cell(Vector2i(point.position.x - 1, point.position.z - 1), 2, _get_map_tile_from_nav_tile(point.tile), _get_tile_transform_flag_from_basis(point.basis))
-		if point.tile == ladder_tile or point.tile == alarm_tile:
-			var icon = MapIcon.new_icon(Vector2i(point.position.x, point.position.z), MapIcon.Type.LADDER_UP)
+		if point.tile.map_icon:
+			var icon = MapIcon.new_icon(Vector2i(point.position.x, point.position.z), point.tile.map_icon)
 			icon.name = "MapIcon" + str(icon_index)
 			layer.add_child(icon)
 			icon.owner = map

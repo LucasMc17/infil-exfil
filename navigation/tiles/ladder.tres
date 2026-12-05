@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Tile" format=3 uid="uid://btv5bvtvjfvyg"]
 
 [ext_resource type="Script" uid="uid://dh08xpx10ru7" path="res://navigation/tiles/tile.gd" id="1_0a8mj"]
+[ext_resource type="Texture2D" uid="uid://bbshqp51gapw0" path="res://assets/images/up_arrow.png" id="1_mledv"]
 [ext_resource type="Script" uid="uid://boqs7jy6uova" path="res://navigation/tiles/connections/tile_connection.gd" id="2_023x8"]
 [ext_resource type="Resource" uid="uid://cn53pkgnyub7s" path="res://navigation/tiles/connections/forward_and_up.tres" id="3_r6a32"]
 [ext_resource type="Resource" uid="uid://djtatqteb4s8h" path="res://navigation/tiles/connections/left.tres" id="4_mledv"]
@@ -13,4 +14,5 @@ name = "Ladder"
 viable_neighbors = Array[ExtResource("2_023x8")]([ExtResource("3_r6a32"), ExtResource("4_mledv"), ExtResource("5_iewtt"), ExtResource("6_n4eyt")])
 walled_sides = 17
 map_tile = 1
+map_icon = ExtResource("1_mledv")
 metadata/_custom_type_script = "uid://dh08xpx10ru7"

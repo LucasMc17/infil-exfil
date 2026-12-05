@@ -11,8 +11,9 @@ enum Type {
 	ALARM
 }
 
-static func new_icon(pos : Vector2i, type : Type) -> MapIcon:
+static func new_icon(pos : Vector2i, image : Texture2D) -> MapIcon:
 	var icon = load(SCENE_UID).instantiate()
+	icon.texture = image
 	icon.position = Map.get_pixel_position(pos)
 	return icon
 
