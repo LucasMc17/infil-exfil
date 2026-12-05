@@ -25,6 +25,11 @@ func _run() -> void:
 	
 	map = Map.new()
 	map.name = "Map"
+	var cam = Camera2D.new()
+	cam.zoom = Vector2(0.5, 0.5)
+	cam.name = "MapCamera"
+	map.add_child(cam)
+	cam.owner = map
 
 	for i in range(lowest_floor, highest_floor + 1):
 		if floor_map.has(i):

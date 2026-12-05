@@ -40,6 +40,11 @@ static func random_color() -> Color:
 	return Color.from_hsv(random_hue, 0.9, brightness)
 
 
+## Converts a Vector3 to a Vector2, assuming x = x and z = y. Discards the original Vector3's y parameter.
+static func v3_to_v2(vector : Vector3) -> Vector2:
+	return Vector2(vector.x, vector.z)
+
+
 ## Takes in a list of objects, and a list of weights of equivalent lengths. Picks and returns a random entry from the first array, considering the weights listed in the second array. If [invert_weights] is true, objects with greater weights will be less likely to be chosen, instead of more likely.
 static func weighted_pick_random(objects : Array[Variant], weights : Array[float], invert_weights := false) -> Variant:
 	if objects.size() != weights.size():

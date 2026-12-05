@@ -1,15 +1,10 @@
 [gd_resource type="Theme" format=3 uid="uid://bqwn1afp4f6mj"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgoux"]
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(2.1658839e-06, 0.37233728, 0.4662462, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rh6c6"]
 
 [resource]
 MarginContainer/constants/margin_bottom = 20
 MarginContainer/constants/margin_left = 20
 MarginContainer/constants/margin_right = 20
 MarginContainer/constants/margin_top = 20
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_fgoux")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_rh6c6")

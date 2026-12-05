@@ -13,7 +13,7 @@ enum Type {
 
 static func new_icon(pos : Vector2i, type : Type) -> MapIcon:
 	var icon = load(SCENE_UID).instantiate()
-	icon.position = pos * 64 - Vector2i(32, 32)
+	icon.position = Map.get_pixel_position(pos)
 	return icon
 
 
