@@ -4,12 +4,22 @@ extends Node2D
 
 @onready var _cam = $MapCamera
 
+var floor_map : Dictionary[int, MapLayer] = {}
+var current_floor : int = 0
+
 static func global_pos_to_map_pos(pos : Vector3) -> Vector2:
 	return get_pixel_position(Utilities.v3_to_v2(pos))
 
 
 static func get_pixel_position(pos : Vector2) -> Vector2:
 	return pos * 64 - Vector2(32, 32)
+
+
+func _ready() -> void:
+	for child in get_children():
+		if child is MapLayer:
+			floor_map[child.level] = child
+	change_floor(current_floor)
 
 
 func move_focus(pos : Variant) -> void:
@@ -24,3 +34,24 @@ func move_focus(pos : Variant) -> void:
 
 func rotate_focus(rot : float) -> void:
 	rotation = rot
+
+
+func change_floor(floor_index : int) -> void:
+	if !floor_map.has(floor_index):
+		DebugConsole.warn("Attempted to change map floor to nonexistant index: " + str(floor_index))
+		return
+	for index in floor_map.keys():
+		var layer = floor_map[index]
+		if index < floor_index :
+			layer.modulate = Color.GRAY
+			layer.visible = true
+			continue
+		if index > floor_index :
+			layer.visible = false
+			layer.modulate = Color.WHITE
+			continue
+		if index == floor_index :
+			current_floor = floor_index
+			layer.visible = true
+			layer.modulate = Color.WHITE
+			continue

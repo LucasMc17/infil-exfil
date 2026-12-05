@@ -83,6 +83,7 @@ func _get_tile_transform_flag_from_basis(basis : Basis) -> Variant:
 func _build_single_floor(points : Array, index : int) -> void:
 	var icon_index := 0
 	var layer := MapLayer.new()
+	layer.level = index
 	layer.tile_set = tileset
 	layer.name = "Floor" + str(index)
 	map.add_child(layer)

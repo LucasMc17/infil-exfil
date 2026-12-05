@@ -2,3 +2,4 @@
 class_name MapLayer
 extends TileMapLayer
 
+@export var level : int = 0

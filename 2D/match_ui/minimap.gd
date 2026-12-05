@@ -10,7 +10,13 @@ func _ready() -> void:
 
 
 func _process(_delta) -> void:
-	map.move_focus(Level.current.level_camera.global_position)
+	var cam_pos = Level.current.level_camera.global_position
+	var y_level = int(round(cam_pos.y))
+	if y_level % 4 == 0:
+		var level = y_level / 4
+		if map.current_floor != level:
+			map.change_floor(level)
+	map.move_focus(cam_pos)
 	map.rotate_focus(Level.current.level_camera.y_rotation)
 
 
