@@ -112,6 +112,8 @@ var aimed_skills : Array[AimedSkill]:
 			if skill is AimedSkill:
 				result.append(skill)
 		return result
+## The map icon corresponding to this unit in 2D map space. Set by the map_icon's create func when level is loaded.
+var map_icon : MapUnitIcon
 
 ## The unit this unit is currently holding captive, if one exists.
 var captive : Unit
@@ -185,6 +187,7 @@ func reset():
 	action_points = 100 if DebugSettings.CURRENT.unlimited_ap else max_action_points
 
 
+## Immediately force a stop to the unit's movement.
 func stop_moving() -> void:
 	movement_machine.current_state.transition("NoMovement")
 
@@ -298,7 +301,7 @@ func _on_enemy_turn_ended() -> void:
 
 # NOTE: I think lifecycle hooks are gonna be big important moving forward. I see a lot of uses for them in the UI too, especially around beginning and ending the usage of a skill.
 ## Lifecycle hook which runs when the unit begins to move.
-func _on_move() -> void:
+func _on_movement_began() -> void:
 	pass
 
 

@@ -63,7 +63,7 @@ func check_for_detection() -> void:
 
 
 func move(movement_name : String, end_point : Vector3i, exact_point := true, point_radius := 3) -> void:
-	_on_move()
+	_on_movement_began()
 	movement_machine.current_state.transition(movement_name, {"end_point": end_point, "exact_point": exact_point, "point_radius": point_radius})
 
 

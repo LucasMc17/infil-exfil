@@ -3,6 +3,8 @@ class_name Map
 extends Node2D
 
 @onready var _cam = $MapCamera
+@onready var _layer_holder = $LayerHolder
+@onready var _unit_holder = $UnitHolder
 
 var floor_map : Dictionary[int, MapLayer] = {}
 var current_floor : int = 0
@@ -16,9 +18,12 @@ static func get_pixel_position(pos : Vector2) -> Vector2:
 
 
 func _ready() -> void:
-	for child in get_children():
+	for child in _layer_holder.get_children():
 		if child is MapLayer:
 			floor_map[child.level] = child
+	for unit in Level.current.live_units:
+		var unit_icon = MapUnitIcon.new_icon(unit)
+		_unit_holder.add_child(unit_icon)
 	change_floor(current_floor)
 
 
@@ -55,3 +60,5 @@ func change_floor(floor_index : int) -> void:
 			layer.visible = true
 			layer.modulate = Color.WHITE
 			continue
+	for unit_icon : MapUnitIcon in _unit_holder.get_children():
+		unit_icon.visible = unit_icon.level == floor_index

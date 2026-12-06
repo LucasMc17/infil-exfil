@@ -9,13 +9,10 @@ var lowest_floor : int
 var highest_floor : int
 var tileset : TileSet
 var map : Map
-
-var ladder_tile : Tile
-var alarm_tile : Tile
+var unit_holder : Node2D
+var layer_holder : Node2D
 
 func _run() -> void:
-	alarm_tile = load("uid://b73x4ovcpyxvf")
-	ladder_tile = load("uid://btv5bvtvjfvyg")
 	var level = EditorInterface.get_edited_scene_root()
 	if level is not Level:
 		printerr("No level selected.")
@@ -25,11 +22,22 @@ func _run() -> void:
 	
 	map = Map.new()
 	map.name = "Map"
+
 	var cam = Camera2D.new()
 	cam.zoom = Vector2(0.5, 0.5)
 	cam.name = "MapCamera"
 	map.add_child(cam)
 	cam.owner = map
+
+	layer_holder = Node2D.new()
+	layer_holder.name = "LayerHolder"
+	map.add_child(layer_holder)
+	layer_holder.owner = map
+
+	unit_holder = Node2D.new()
+	unit_holder.name = "UnitHolder"
+	map.add_child(unit_holder)
+	unit_holder.owner = map
 
 	for i in range(lowest_floor, highest_floor + 1):
 		if floor_map.has(i):
@@ -86,7 +94,7 @@ func _build_single_floor(points : Array, index : int) -> void:
 	layer.level = index
 	layer.tile_set = tileset
 	layer.name = "Floor" + str(index)
-	map.add_child(layer)
+	layer_holder.add_child(layer)
 	layer.owner = map
 	for point : GridPoint in points:
 		layer.set_cell(Vector2i(point.position.x - 1, point.position.z - 1), 2, _get_map_tile_from_nav_tile(point.tile), _get_tile_transform_flag_from_basis(point.basis))
