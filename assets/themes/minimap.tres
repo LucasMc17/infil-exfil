@@ -1,0 +1,10 @@
+[gd_resource type="Theme" format=3 uid="uid://bqwn1afp4f6mj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rh6c6"]
+
+[resource]
+MarginContainer/constants/margin_bottom = 20
+MarginContainer/constants/margin_left = 20
+MarginContainer/constants/margin_right = 20
+MarginContainer/constants/margin_top = 20
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_rh6c6")

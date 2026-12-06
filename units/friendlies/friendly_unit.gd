@@ -19,8 +19,13 @@ func is_suppressed_by(enemy : EnemyUnit) -> bool:
 
 
 func move(movement_name : String, path : Array[Vector3i]) -> void:
-	_on_move()
+	_on_movement_began()
 	movement_machine.current_state.transition(movement_name, {"path": path})
+
+
+func activate():
+	super()
+	Level.current.level_camera.fix_to_actor(self)
 
 
 func _on_seen_zone_seen_by_enemies(enemies: Array[EnemyUnit]) -> void:

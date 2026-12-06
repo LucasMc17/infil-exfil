@@ -20,7 +20,7 @@ func _on_player_turn_ended() -> void:
 		queued_target = null
 
 
-func _on_move() -> void:
+func _on_movement_began() -> void:
 	lose_target()
 
 

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Tile" format=3 uid="uid://b73x4ovcpyxvf"]
 
 [ext_resource type="Script" uid="uid://dh08xpx10ru7" path="res://navigation/tiles/tile.gd" id="1_pmsjl"]
+[ext_resource type="Texture2D" uid="uid://d1oowqeak0fv3" path="res://assets/images/red_circle.png" id="1_pw7qo"]
 [ext_resource type="Script" uid="uid://boqs7jy6uova" path="res://navigation/tiles/connections/tile_connection.gd" id="2_fcdjs"]
 [ext_resource type="Resource" uid="uid://djtatqteb4s8h" path="res://navigation/tiles/connections/left.tres" id="3_atdc0"]
 [ext_resource type="Resource" uid="uid://tg0xyddhoaba" path="res://navigation/tiles/connections/right.tres" id="4_pw7qo"]
@@ -11,4 +12,6 @@ script = ExtResource("1_pmsjl")
 name = "Alarm"
 viable_neighbors = Array[ExtResource("2_fcdjs")]([ExtResource("3_atdc0"), ExtResource("4_pw7qo"), ExtResource("5_p8epa")])
 walled_sides = 17
+map_tile = 1
+map_icon = ExtResource("1_pw7qo")
 metadata/_custom_type_script = "uid://dh08xpx10ru7"

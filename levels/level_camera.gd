@@ -19,6 +19,14 @@ var zoom_offset := 0:
 			zoom_offset = val
 ## If assigned, the actor in 3D space to follow. The Camera will automatically lerp towards this Node's position.
 var target : Node3D
+## The Y rotation of the camera, for use by external modules.
+var y_rotation : float:
+	get():
+		return _y_pivot.rotation.y
+## The X rotation of the camera, for use by external modules.
+var x_rotation : float:
+	get():
+		return _x_pivot.rotation.x
 
 @onready var _lerp_target := global_position
 @onready var camera : Camera3D = %Camera3D
@@ -29,6 +37,7 @@ func _process(_delta: float) -> void:
 	if target:
 		_lerp_target = target.global_position
 	global_position = lerp(global_position, _lerp_target, 0.15)
+	
 
 
 ## Jump the camera to a specific point in 3D space.

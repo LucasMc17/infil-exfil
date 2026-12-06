@@ -11,6 +11,8 @@ static var current : Level
 var enemy_awareness := EnemyTeamAwarenessModule.new()
 ## The alarm system for this level.
 var alarm := Alarm.new()
+## the map of this level.
+var map : Map
 
 ## Boolean tracking whether or not it is currently the player's turn.
 var is_player_turn := true
@@ -101,9 +103,34 @@ var allow_inputs : bool:
 @onready var _dialog_layer : Control = %DialogLayer
 @onready var _soundscape : Soundscape = %Soundscape
 
+static func test_player_awareness(enemy : EnemyUnit) -> void:
+	if DebugSettings.CURRENT.reveal_all:
+		enemy.awareness.player_aware = true
+		return
+	var zone = current.nav_system.get_zone_from_position(enemy.board_position)
+	for player in current.live_friendlies:
+		if zone:
+			var player_zone = current.nav_system.get_zone_from_position(player.board_position)
+			if player_zone == zone:
+				enemy.awareness.player_aware = true
+				print('in zone')
+				return
+		if player.board_position.distance_to(enemy.board_position) <= 3.0:
+			enemy.awareness.player_aware = true
+			print('within 3 m')
+			return
+		if player.seen_zone.get_visibility_of_seen_zone(enemy.seen_zone):
+			enemy.awareness.player_aware = true
+			print('can see')
+			return
+	
+	print('not aware')
+	enemy.awareness.player_aware = false
+
 
 func _ready() -> void:
 	if !Engine.is_editor_hint():
+		map = load(scene_file_path.get_base_dir() + "/map/map.tscn").instantiate()
 		nav_system.visible = false
 		Events.skill_armed.connect(_on_skill_armed)
 		Events.skill_disarmed.connect(_on_skill_disarmed)
@@ -115,6 +142,8 @@ func _ready() -> void:
 		)
 		current = self
 		Events.level_loaded.emit()
+		for enemy in all_enemies:
+			test_player_awareness(enemy)
 
 
 func _exit_tree() -> void:
@@ -161,7 +190,6 @@ func set_active_unit(unit : Unit):
 		Unit.active_unit = unit
 		if Unit.active_unit: 
 			Unit.active_unit.activate()
-			level_camera.fix_to_actor(unit)
 
 
 ## Cycle the active unit to the next in the list.
