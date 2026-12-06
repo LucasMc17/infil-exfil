@@ -7,6 +7,8 @@ var map : Map
 
 func _ready() -> void:
 	Events.level_loaded.connect(_on_level_loaded)
+	Events.player_turn_ended.connect(_on_player_turn_ended)
+	Events.enemy_turn_ended.connect(_on_enemy_turn_ended)
 
 
 func _process(_delta) -> void:
@@ -23,3 +25,12 @@ func _process(_delta) -> void:
 func _on_level_loaded() -> void:
 	map = Level.current.map
 	_sub_vp.add_child(map)
+
+
+func _on_player_turn_ended() -> void:
+	visible = false
+
+
+func _on_enemy_turn_ended() -> void:
+	visible = true
+
