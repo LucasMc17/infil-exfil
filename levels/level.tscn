@@ -101,3 +101,5 @@ level = NodePath("..")
 
 [node name="Soundscape" parent="." unique_id=2009377120 instance=ExtResource("15_0qmeg")]
 unique_name_in_owner = true
+
+[node name="Doors" type="Node3D" parent="." unique_id=1216826964]

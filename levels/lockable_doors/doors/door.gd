@@ -1,0 +1,39 @@
+class_name Door
+extends Node3D
+
+# some design notes.
+# doors will come in three varieties: basic (lock and key), combination, and keycard.
+# Locked basic doors will be assumed to stay locked. Enemies will path around them if they are still closed and locked. If opened, enemies will see them as valid paths. if the door is closed as they approach it, it will open and stay opened. The player will have a free action to close or open a door whenever near one. Once a door is opened, it is permanently unlocked. A door cannot (for now) return to being locked after being unlocked.
+# for the other two types, units who have the pass code or the keycard will be able to pass through the door when their patrol path takes them through it, or when they have reason to pursue an enemy into that room. The door will open as they approach it, and close again automatically one turn later, leaving a very short window of opportunity for friendly units to slip through.
+
+@export var is_locked := true
+@export var is_open := false
+@export var key_id : StringName = ""
+
+@onready var _mesh : MeshInstance3D = %MeshInstance3D
+@onready var _point_one : Marker3D = %SideOneMarker
+@onready var _point_two : Marker3D = %SideTwoMarker
+
+var point_one : GridPoint
+var point_two : GridPoint
+
+
+func can_unit_pass(unit : Unit) -> bool:
+	return false
+
+
+func open(leave_unlocked := false) -> void:
+	_mesh.visible = false
+	is_open = true
+	if leave_unlocked:
+		is_locked = false
+
+
+func close() -> void:
+	_mesh.visible = true
+	is_open = false
+
+
+func _find_point(pos : Vector3) -> GridPoint:
+	var board_pos = Vector3i(pos)
+	return Level.current.nav_map.point_map_by_grid_coords.get(board_pos)

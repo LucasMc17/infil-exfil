@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://deeebxve85d7s"]
+
+[ext_resource type="Script" uid="uid://d0c3rfkm3juht" path="res://levels/lockable_doors/doors/door.gd" id="1_uobff"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_235bn"]
+size = Vector3(1, 2, 0.1)
+
+[node name="Door" type="Node3D" unique_id=1191162187]
+script = ExtResource("1_uobff")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1654247630]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.5)
+mesh = SubResource("BoxMesh_235bn")
+
+[node name="SideOneMarker" type="Marker3D" parent="." unique_id=2090858919]
+unique_name_in_owner = true
+
+[node name="SideTwoMarker" type="Marker3D" parent="." unique_id=375361379]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
