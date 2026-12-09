@@ -11,11 +11,18 @@ extends Node3D
 @export var key_id : StringName = ""
 
 @onready var _mesh : MeshInstance3D = %MeshInstance3D
-@onready var _point_one : Marker3D = %SideOneMarker
-@onready var _point_two : Marker3D = %SideTwoMarker
+@onready var _point_one_marker : Marker3D = %SideOneMarker
+@onready var _point_two_marker : Marker3D = %SideTwoMarker
 
 var point_one : GridPoint
 var point_two : GridPoint
+
+var position_id : Vector3
+
+func _ready() -> void:
+	position_id = _mesh.global_position - Vector3(0.0, 1.0, 0.0)
+	if is_open:
+		open()
 
 
 func can_unit_pass(unit : Unit) -> bool:
@@ -37,3 +44,10 @@ func close() -> void:
 func _find_point(pos : Vector3) -> GridPoint:
 	var board_pos = Vector3i(pos)
 	return Level.current.nav_map.point_map_by_grid_coords.get(board_pos)
+
+
+func setup_points() -> void:
+	point_one = _find_point(_point_one_marker.global_position)
+	point_two = _find_point(_point_two_marker.global_position)
+	print(point_one.position)
+	print(point_two.position)

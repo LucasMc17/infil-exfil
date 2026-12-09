@@ -23,6 +23,7 @@ func enter(previous_state : State, ext : Dictionary):
 	ghost_point = null
 	first_step = true
 	unit.started_moving.emit(unit)
+	_on_moving_toward_point()
 
 
 ## Internal function for handling the unit arriving at a point, not necessarily the final destination of the current movement. Custom behavior is typically accomplished by extending [_on_arrival_at_point], and NOT this function. However, this function can still be overridden if needed.
@@ -42,6 +43,8 @@ func _arrive_at_point() -> void:
 		unit.stop_moving()
 	_on_arrival_at_point()
 	Events.unit_moved.emit()
+	if !path.is_empty():
+		_on_moving_toward_point()
 
 
 ## Internal function for updating the position of the unit's captive, if they have one.
@@ -68,6 +71,11 @@ func _handle_ghost_point() -> void:
 func _move_toward_next_point(next_pos : Vector3, delta : float) -> void:
 	unit.position = unit.position.move_toward(next_pos, mps * delta)
 	_update_captive_position()
+
+
+## Lifecycle hook which runs when the unit begins to move towards a point, to be extended by inheriting scripts.
+func _on_moving_toward_point() -> void:
+	pass
 
 
 ## Lifecycle hook which runs when the unit arrives at a point, to be extended by inheriting scripts.

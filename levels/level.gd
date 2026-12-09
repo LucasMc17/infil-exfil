@@ -102,6 +102,7 @@ var allow_inputs : bool:
 @onready var geometry : Node3D = %Geometry
 @onready var _dialog_layer : Control = %DialogLayer
 @onready var _soundscape : Soundscape = %Soundscape
+@onready var doors : Node3D = %Doors
 
 static func test_player_awareness(enemy : EnemyUnit) -> void:
 	if DebugSettings.CURRENT.reveal_all:

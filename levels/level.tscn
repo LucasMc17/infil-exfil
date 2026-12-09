@@ -103,3 +103,4 @@ level = NodePath("..")
 unique_name_in_owner = true
 
 [node name="Doors" type="Node3D" parent="." unique_id=1216826964]
+unique_name_in_owner = true

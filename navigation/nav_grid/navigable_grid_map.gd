@@ -48,8 +48,10 @@ var astar := CustomAStar.new()
 var point_map_by_grid_coords : Dictionary[Vector3i, GridPoint] = {}
 ## Dictionary of all points identified by their A* IDs.
 var point_map_by_astar_ids: Dictionary[int, GridPoint] = {}
-## Module for handling blocked spaces in the navigable grid map.
+## Module for handling blocked/occupied spaces in the navigable grid map.
 var space_blocking := SpaceBlockingModule.new(self)
+## Module for handling doors and the pairs of tiles they block while closed/locked.
+var door_blocking := DoorBlockingModule.new(self)
 ## Module for handling recursive searches for viable moves for units.
 var move_searching := MoveSearchModule.new(self)
 

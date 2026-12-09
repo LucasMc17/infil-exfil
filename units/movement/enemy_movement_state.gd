@@ -14,7 +14,6 @@ var point_radius := 3
 var been_sighted := false
 
 func enter(previous_state, ext) -> void:
-	super(previous_state, ext)
 	if unit.awareness.player_aware:
 		been_sighted = true
 		Level.current.level_camera.fix_to_actor(unit)
@@ -35,7 +34,12 @@ func enter(previous_state, ext) -> void:
 		unit.movement_points = 0
 	else:
 		DebugConsole.error('Must pass EnemyMovementState an end_point.')
+	super(previous_state, ext)
 
+
+func _on_moving_toward_point() -> void:
+	var movement_id = (Vector3(unit.board_position) + Vector3(path[0])) / 2.0
+	Level.current.nav_map.door_blocking.open_door_by_pos_id(movement_id)
 
 func _on_arrival_at_point() -> void:
 	await get_tree().physics_frame

@@ -17,20 +17,20 @@ func resolve_blocks() -> void:
 	_resolve_occupied_spaces()
 
 
-## Utility function to break the connection between a point and it's unstable neighbors. # 1
+## Utility function to break the connection between a point and it's unstable neighbors.
 func _sever_unstable_connections(point : GridPoint) -> void:
 	for connection in point.unstable_connected_points:
 		grid_map.astar.disconnect_points(point.a_star_point, connection)
 
 
-## Utility function to rebuild unstable connections between points. # 1
+## Utility function to rebuild unstable connections between points.
 func _rebuild_unstable_connections(point : GridPoint) -> void:
 	for connection in point.unstable_connected_points:
 		if !grid_map.astar.are_points_connected(point.a_star_point, connection):
 			grid_map.astar.connect_points(point.a_star_point, connection)	
 
 
-## Utility function which severs all complicated tile connections if the active unit is encumbered and unable to traverse them. # 1
+## Utility function which severs all complicated tile connections if the active unit is encumbered and unable to traverse them.
 func _resolve_unstable_connections() -> void:
 	if Unit.active_unit.is_encumbered:
 		for point : GridPoint in grid_map.ladder_map.values():
@@ -40,7 +40,7 @@ func _resolve_unstable_connections() -> void:
 			_rebuild_unstable_connections(point)
 
 
-## Utility function which iterates through the list of point-blocking scenes and marks their positions as un-navigable, so that units may block each other's paths. # 1
+## Utility function which iterates through the list of point-blocking scenes and marks their positions as un-navigable, so that units may block each other's paths.
 func _resolve_occupied_spaces() -> void:
 	# TODO: When scenes other than Units are able to block spaces, this will change.
 	var previously_occupied : Array[GridPoint]
@@ -73,7 +73,7 @@ func _resolve_occupied_spaces() -> void:
 		grid_map.disable_point(point.position)
 
 
-## Helper function to determine if the currently active unit should consider another unit as actively blocking the space they are occupying. Logic is spelled out for easy refactoring in future iterations. # 1
+## Helper function to determine if the currently active unit should consider another unit as actively blocking the space they are occupying. Logic is spelled out for easy refactoring in future iterations.
 func _should_block_unit_space(unit : Unit) -> bool:
 	var active_unit = Unit.active_unit
 	if active_unit == unit:

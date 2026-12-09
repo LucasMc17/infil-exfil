@@ -13,6 +13,7 @@ func _init(map : NavigableGridMap) -> void:
 func get_all_valid_moves(grid_position: Vector3i, max_moves: int) -> Array[Vector3i]:
 	var start_time = Time.get_ticks_msec()
 	grid_map.space_blocking.resolve_blocks()
+	grid_map.door_blocking.resolve_door_blocking()
 	var valid_moves : Dictionary[Vector3i, bool] = {}
 	_recursively_get_valid_pos([grid_position], max_moves, valid_moves, grid_position)
 	var end_time = Time.get_ticks_msec()
@@ -31,6 +32,7 @@ func probe_for_viable_move(grid_position : Vector3i, max_moves : int, callback :
 	var start_time = Time.get_ticks_msec()
 	var end_time : int
 	grid_map.space_blocking.resolve_blocks()
+	grid_map.door_blocking.resolve_door_blocking()
 	while moves_left > 0:
 		var next_point_ring : Dictionary[Vector3i, bool] = {}
 		for point : Vector3i in last_point_ring:
