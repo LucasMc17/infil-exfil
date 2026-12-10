@@ -24,7 +24,6 @@ func _find_all_doors() -> void:
 			if child is Door:
 				child.setup_points()
 				doors[child.signature] = child
-		print(doors)
 	has_found_doors = true
 
 
@@ -33,22 +32,18 @@ func _resolve_door_blocking() -> void:
 		if door.is_open:
 			_rebuild_door_connection(door)
 			continue
-
-		if door.is_locked:
-			_break_door_connection(door)
-			continue
 		
 		if Unit.active_unit is EnemyUnit:
+			if !door.is_locked:
+				_rebuild_door_connection(door)
+				continue
 			if door.can_unit_pass(Unit.active_unit):
 				_rebuild_door_connection(door)
 			else:
 				_break_door_connection(door)
 			continue
 		elif Unit.active_unit is FriendlyUnit:
-			if door.is_open:
-				_rebuild_door_connection(door)
-			else:
-				_break_door_connection(door)
+			_break_door_connection(door)
 			continue
 		
 		_rebuild_door_connection(door)

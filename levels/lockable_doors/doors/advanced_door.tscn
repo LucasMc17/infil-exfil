@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cxd5a8f3nacsa"]
+
+[ext_resource type="PackedScene" uid="uid://deeebxve85d7s" path="res://levels/lockable_doors/doors/door.tscn" id="1_0oy7u"]
+[ext_resource type="Script" uid="uid://b803spo0d0q32" path="res://levels/lockable_doors/doors/advanced_door.gd" id="2_7vdl7"]
+
+[node name="AdvancedDoor" unique_id=1191162187 instance=ExtResource("1_0oy7u")]
+script = ExtResource("2_7vdl7")

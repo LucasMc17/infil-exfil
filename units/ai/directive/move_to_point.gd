@@ -7,6 +7,7 @@ extends Directive
 
 func begin(unit : EnemyUnit) -> void:
 	super(unit)
+	print(_end_point)
 	unit.move('Walk', _end_point)
 
 

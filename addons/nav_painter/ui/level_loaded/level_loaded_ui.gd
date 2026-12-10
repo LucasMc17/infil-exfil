@@ -27,7 +27,6 @@ func _process(_delta: float) -> void:
 			if plugin.get_selection().position != Vector3.ZERO:
 				var zone = level.nav_system.get_zone_from_position(plugin.get_selection().position)
 				if zone:
-					print('found a zone!')
 					zone_edit_requested.emit(zone)
 
 

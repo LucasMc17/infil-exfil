@@ -37,14 +37,13 @@ func _arrive_at_point() -> void:
 		if unit.rotation.y != angle:
 			unit.rotation.y = angle
 		_update_captive_position()
+		_on_moving_toward_point()
 	else:
 		if ghost_point:
 			_handle_ghost_point()
 		unit.stop_moving()
 	_on_arrival_at_point()
 	Events.unit_moved.emit()
-	if !path.is_empty():
-		_on_moving_toward_point()
 
 
 ## Internal function for updating the position of the unit's captive, if they have one.

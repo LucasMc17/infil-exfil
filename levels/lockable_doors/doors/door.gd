@@ -51,11 +51,8 @@ func _build_signature() -> void:
 	var p2 = _point_two_marker.global_position
 	var vector = (p1 + p2) / 2.0
 	signature = str(vector)
-	print(signature)
 
 
 func setup_points() -> void:
 	point_one = _find_point(_point_one_marker.global_position)
 	point_two = _find_point(_point_two_marker.global_position)
-	print(point_one.position)
-	print(point_two.position)

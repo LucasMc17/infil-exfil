@@ -114,15 +114,12 @@ static func test_player_awareness(enemy : EnemyUnit) -> void:
 			var player_zone = current.nav_system.get_zone_from_position(player.board_position)
 			if player_zone == zone:
 				enemy.awareness.player_aware = true
-				print('in zone')
 				return
 		if player.board_position.distance_to(enemy.board_position) <= 3.0:
 			enemy.awareness.player_aware = true
-			print('within 3 m')
 			return
 		if player.seen_zone.get_visibility_of_seen_zone(enemy.seen_zone):
 			enemy.awareness.player_aware = true
-			print('can see')
 			return
 	
 	print('not aware')
