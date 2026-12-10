@@ -38,8 +38,9 @@ func enter(previous_state, ext) -> void:
 
 
 func _on_moving_toward_point() -> void:
-	var movement_id = (Vector3(unit.board_position) + Vector3(path[0])) / 2.0
-	Level.current.nav_map.door_blocking.open_door_by_pos_id(movement_id)
+	pass
+	var movement_signature = str((Vector3(unit.board_position) + Vector3(path[0])) / 2.0)
+	Level.current.nav_map.door_blocking.open_door_by_signature(movement_signature)
 
 func _on_arrival_at_point() -> void:
 	await get_tree().physics_frame

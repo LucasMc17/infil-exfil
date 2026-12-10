@@ -17,15 +17,15 @@ extends Node3D
 var point_one : GridPoint
 var point_two : GridPoint
 
-var position_id : Vector3
+var signature : String
 
 func _ready() -> void:
-	position_id = _mesh.global_position - Vector3(0.0, 1.0, 0.0)
+	_build_signature()
 	if is_open:
 		open()
 
 
-func can_unit_pass(unit : Unit) -> bool:
+func can_unit_pass(_unit : Unit) -> bool:
 	return false
 
 
@@ -44,6 +44,14 @@ func close() -> void:
 func _find_point(pos : Vector3) -> GridPoint:
 	var board_pos = Vector3i(pos)
 	return Level.current.nav_map.point_map_by_grid_coords.get(board_pos)
+
+
+func _build_signature() -> void:
+	var p1 = _point_one_marker.global_position
+	var p2 = _point_two_marker.global_position
+	var vector = (p1 + p2) / 2.0
+	signature = str(vector)
+	print(signature)
 
 
 func setup_points() -> void:

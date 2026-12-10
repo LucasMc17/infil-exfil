@@ -4,7 +4,7 @@ extends Object
 ## The grid map this blocking module effects.
 var grid_map : NavigableGridMap
 ## The full list of doors in the current level.
-var doors : Dictionary[Vector3, Door]
+var doors : Dictionary[String, Door]
 ## Whether or not this module has yet queried the current level for all the doors present within it.
 var has_found_doors := false
 
@@ -23,7 +23,7 @@ func _find_all_doors() -> void:
 		for child in Level.current.doors.get_children():
 			if child is Door:
 				child.setup_points()
-				doors[child.position_id] = child
+				doors[child.signature] = child
 		print(doors)
 	has_found_doors = true
 
@@ -54,10 +54,10 @@ func _resolve_door_blocking() -> void:
 		_rebuild_door_connection(door)
 
 
-func open_door_by_pos_id(pos : Vector3) -> void:
-	# if doors.has(pos):
-	for door in doors.values():
-		if door.position_id.is_equal_approx(pos) and !door.is_open:
+func open_door_by_signature(signature : String) -> void:
+	if doors.has(signature):
+		var door = doors[signature]
+		if !door.is_open:
 			door.open()
 
 
