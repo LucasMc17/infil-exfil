@@ -1,5 +1,12 @@
+@tool
 class_name Door
 extends Node3D
+
+enum LockingMode {
+	MECHANICAL,
+	DIGITAL,
+	COMBINATION
+}
 
 # some design notes.
 # doors will come in three varieties: basic (lock and key), combination, and keycard.
@@ -8,7 +15,34 @@ extends Node3D
 
 @export var is_locked := true
 @export var is_open := false
-@export var key_id : StringName = ""
+
+@export_group("Locking Mode")
+@export var locking_mode : LockingMode = LockingMode.MECHANICAL:
+	set(val):
+		if Engine.is_editor_hint():
+			locking_mode = val
+			accepted_keys = []
+			if locking_mode == LockingMode.MECHANICAL:
+				will_autoclose = false
+				accepted_combination = -1
+			elif locking_mode == LockingMode.DIGITAL:
+				will_autoclose = true
+				accepted_combination = -1
+			elif locking_mode == LockingMode.COMBINATION:
+				will_autoclose = true
+				accepted_combination = 0
+			notify_property_list_changed()
+
+@export var accepted_keys : Array[StringName]
+@export var accepted_combination : int
+
+@export_group("Autoclose")
+@export var will_autoclose := false:
+	set(val):
+		will_autoclose = val
+		notify_property_list_changed()
+@export var max_turns_til_close := 2
+
 
 @onready var _mesh : MeshInstance3D = %MeshInstance3D
 @onready var _point_one_marker : Marker3D = %SideOneMarker
@@ -16,6 +50,7 @@ extends Node3D
 
 var point_one : GridPoint
 var point_two : GridPoint
+var turns_til_close := 0
 
 var signature : String
 
@@ -23,9 +58,20 @@ func _ready() -> void:
 	_build_signature()
 	if is_open:
 		open()
+	Events.player_turn_ended.connect(_on_player_turn_ended)
 
 
 func can_unit_pass(_unit : Unit) -> bool:
+	if is_open:
+		return true
+	if locking_mode == LockingMode.MECHANICAL:
+		return !is_locked
+	elif locking_mode == LockingMode.DIGITAL:
+		# return unit.has_key()
+		return true
+	elif locking_mode == LockingMode.COMBINATION:
+		# return unit.has_combination()
+		return true
 	return false
 
 
@@ -34,6 +80,8 @@ func open(leave_unlocked := false) -> void:
 	is_open = true
 	if leave_unlocked:
 		is_locked = false
+	if will_autoclose:
+		turns_til_close = max_turns_til_close
 
 
 func close() -> void:
@@ -56,3 +104,28 @@ func _build_signature() -> void:
 func setup_points() -> void:
 	point_one = _find_point(_point_one_marker.global_position)
 	point_two = _find_point(_point_two_marker.global_position)
+
+
+func _on_player_turn_ended() -> void:
+	if is_open and is_locked and will_autoclose:
+		turns_til_close -= 1
+		if turns_til_close == 0:
+			close()
+
+func _validate_property(property: Dictionary) -> void:
+	if property.name == "max_turns_til_close":
+		if !will_autoclose:
+			property.usage = PROPERTY_USAGE_NO_EDITOR
+		else:
+			property.usage = PROPERTY_USAGE_DEFAULT
+	if locking_mode == LockingMode.COMBINATION:
+		if property.name == "accepted_combination":
+			property.usage = PROPERTY_USAGE_DEFAULT
+		if property.name == "accepted_keys":
+			property.usage = PROPERTY_USAGE_NO_EDITOR
+	else:
+		if property.name == "accepted_combination":
+			property.usage = PROPERTY_USAGE_NO_EDITOR
+		if property.name == "accepted_keys":
+			property.usage = PROPERTY_USAGE_DEFAULT
+	
