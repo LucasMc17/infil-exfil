@@ -16,6 +16,12 @@ static var ENEMY_YELL = FileReference.new('uid://beenh2i58pt2e')
 @export var unaware_base_directives : Array[Directive] = []
 ## Starting queue of directives to perform when alerted. Passed directly to the [DecisionDirectorModule].
 @export var alerted_base_directives : Array[Directive] = []
+## Any keys the unit possesses.
+@export var keys : Array[DoorKey]
+## Any key combinations the unit possesses.
+@export var combos : Array[DoorKeyCombination]
+## The keys this unit has in their inventory, which they can use to access locked doors and which will be dropped on death or incapacitation.
+@export var known_combinations : Array[DoorKeyCombination]
 
 ## How likely the unit is to run for the alarm each turn when alarmed by the player's units.
 @export_range(0.0, 1.0, 0.01, "suffix:%") var alarm_run_chance := 0.5
@@ -154,3 +160,15 @@ func update_indicator() -> void:
 			_status_indicator.texture = FULL_ALERT_IMAGE.value
 	else:
 		_status_indicator.texture = null
+	
+
+func has_key_for(door : Door) -> bool:
+	# TODO: Could be optimized with a Dictionary.
+	for key : DoorKey in door.accepted_keys:
+		if keys.has(key):
+			return true
+	return false
+
+
+func has_combination_for(door : Door) -> bool:
+	return known_combinations.has(door.accepted_combination)

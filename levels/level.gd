@@ -84,6 +84,12 @@ var live_units : Array[Unit]:
 				result.append(enemy)
 		return result
 
+## All the keys within the player's team inventory.
+var player_keys : Array[DoorKey]
+
+## All the key combinations within the player's team inventory.
+var player_combos : Array[DoorKeyCombination]
+
 ## Whether or not to completely block the player's game play inputs, such as when a unit is moving.
 var allow_inputs : bool:
 	get():

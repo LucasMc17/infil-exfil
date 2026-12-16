@@ -1,7 +1,6 @@
 class_name DoorKey
 extends Resource
 
-@export var id : StringName
 @export var description : String
 @export var digital := false
 

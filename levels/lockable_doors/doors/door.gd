@@ -19,22 +19,20 @@ enum LockingMode {
 @export_group("Locking Mode")
 @export var locking_mode : LockingMode = LockingMode.MECHANICAL:
 	set(val):
+		locking_mode = val
 		if Engine.is_editor_hint():
-			locking_mode = val
 			accepted_keys = []
+			accepted_combination = null
 			if locking_mode == LockingMode.MECHANICAL:
 				will_autoclose = false
-				accepted_combination = -1
 			elif locking_mode == LockingMode.DIGITAL:
 				will_autoclose = true
-				accepted_combination = -1
 			elif locking_mode == LockingMode.COMBINATION:
 				will_autoclose = true
-				accepted_combination = 0
 			notify_property_list_changed()
 
-@export var accepted_keys : Array[StringName]
-@export var accepted_combination : int
+@export var accepted_keys : Array[DoorKey]
+@export var accepted_combination : DoorKeyCombination
 
 @export_group("Autoclose")
 @export var will_autoclose := false:
@@ -61,17 +59,16 @@ func _ready() -> void:
 	Events.player_turn_ended.connect(_on_player_turn_ended)
 
 
-func can_unit_pass(_unit : Unit) -> bool:
+func can_unit_pass(unit : EnemyUnit) -> bool:
+	print(locking_mode)
 	if is_open:
 		return true
 	if locking_mode == LockingMode.MECHANICAL:
 		return !is_locked
 	elif locking_mode == LockingMode.DIGITAL:
-		# return unit.has_key()
-		return true
+		return unit.has_key_for(self)
 	elif locking_mode == LockingMode.COMBINATION:
-		# return unit.has_combination()
-		return true
+		return unit.has_combination_for(self)
 	return false
 
 

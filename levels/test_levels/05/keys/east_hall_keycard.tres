@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DoorKey" format=3 uid="uid://cmyjd0tuek8fr"]
+
+[ext_resource type="Script" uid="uid://vf4vn2t5cvqy" path="res://levels/lockable_doors/keys/door_key.gd" id="1_5pj8g"]
+
+[resource]
+script = ExtResource("1_5pj8g")
+id = &"Avocado"
+description = "east hall"
+digital = true
+metadata/_custom_type_script = "uid://vf4vn2t5cvqy"

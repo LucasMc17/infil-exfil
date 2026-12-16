@@ -19,15 +19,18 @@
 [ext_resource type="Resource" uid="uid://c2v3i8fwwgfhn" path="res://levels/test_levels/05/nav_zones/upstairs.tres" id="13_giyhb"]
 [ext_resource type="PackedScene" uid="uid://d1i1gcecs1k5t" path="res://levels/geometry/debug_floor.tscn" id="14_xfu07"]
 [ext_resource type="PackedScene" uid="uid://deeebxve85d7s" path="res://levels/lockable_doors/doors/door.tscn" id="19_6ir7t"]
+[ext_resource type="Script" uid="uid://vf4vn2t5cvqy" path="res://levels/lockable_doors/keys/door_key.gd" id="19_v1ivi"]
+[ext_resource type="Resource" uid="uid://cmyjd0tuek8fr" path="res://levels/test_levels/05/keys/east_hall_keycard.tres" id="20_g3ayk"]
+[ext_resource type="Script" uid="uid://dj1bdb4oy5q2c" path="res://levels/lockable_doors/keys/key_combination.gd" id="21_u84lx"]
 
-[sub_resource type="Resource" id="Resource_h35ky"]
+[sub_resource type="Resource" id="Resource_xfu07"]
 script = ExtResource("9_h35ky")
-_end_point = Vector3(-8, 0, -6)
+_end_point = Vector3(-8, 0, -7)
 metadata/_custom_type_script = "uid://cvy611uxolcnt"
 
-[sub_resource type="Resource" id="Resource_giyhb"]
+[sub_resource type="Resource" id="Resource_dgmhy"]
 script = ExtResource("9_h35ky")
-_end_point = Vector3(5, 0, -5)
+_end_point = Vector3(5, 0, -2)
 metadata/_custom_type_script = "uid://cvy611uxolcnt"
 
 [node name="Level" unique_id=1510169201 instance=ExtResource("1_bgn5r")]
@@ -1605,14 +1608,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1)
 
 [node name="EnemyUnit" parent="Enemies" parent_id_path=PackedInt32Array(182952236) index="0" unique_id=1682874516 instance=ExtResource("7_p8x4w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -2)
-unaware_base_directives = Array[ExtResource("8_m0sp5")]([SubResource("Resource_h35ky"), SubResource("Resource_giyhb")])
+unaware_base_directives = Array[ExtResource("8_m0sp5")]([SubResource("Resource_xfu07"), SubResource("Resource_dgmhy")])
+keys = Array[ExtResource("19_v1ivi")]([ExtResource("20_g3ayk")])
+combos = Array[ExtResource("21_u84lx")]([])
+known_combinations = Array[ExtResource("21_u84lx")]([])
 alarm_run_chance = 1.0
 
 [node name="EnemyUnit2" parent="Enemies" parent_id_path=PackedInt32Array(182952236) index="1" unique_id=124090701 instance=ExtResource("7_p8x4w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3)
+keys = Array[ExtResource("21_u84lx")]([])
+combos = Array[ExtResource("21_u84lx")]([])
+known_combinations = Array[ExtResource("21_u84lx")]([])
 
 [node name="EnemyUnit3" parent="Enemies" parent_id_path=PackedInt32Array(182952236) index="2" unique_id=258034801 instance=ExtResource("7_p8x4w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -7)
+keys = Array[ExtResource("21_u84lx")]([])
+combos = Array[ExtResource("21_u84lx")]([])
+known_combinations = Array[ExtResource("21_u84lx")]([])
 
 [node name="Door" parent="Doors" parent_id_path=PackedInt32Array(1216826964) index="0" unique_id=1191162187 instance=ExtResource("19_6ir7t")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0, 0)
+locking_mode = 1
+accepted_keys = Array[ExtResource("19_v1ivi")]([ExtResource("20_g3ayk")])
+accepted_combination = null
+will_autoclose = true
