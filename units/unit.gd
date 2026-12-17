@@ -123,7 +123,9 @@ var captor : Unit
 var is_encumbered : bool:
 	get():
 		return !!captive
-	
+## Whether or not this unit has been searched before by the player team.
+var searched := false
+
 @onready var _cell_highlight := %CellHighlight
 @onready var flag : UnitFlag = %UnitFlag
 @onready var movement_machine : MovementMachine = %MovementMachine
@@ -256,6 +258,11 @@ func release_captive(was_incapacitated := false, was_killed := false) -> void:
 		else:
 			captive.unit_status = Status.ALIVE
 		captive = null
+
+
+## Check the unit for keys and useful items.
+func search() -> void:
+	searched = true
 
 
 ## Returns true if the unit is incapacitated (dead or unconscious).

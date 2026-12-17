@@ -56,9 +56,11 @@ func probe_for_viable_move(grid_position : Vector3i, max_moves : int, callback :
 
 
 ## Returns an array of all the cells adjacent to the starting position which are actually connected to it. Useful for getting targets for proximal skills. # 2
-func get_valid_adjacent_cells(point_position : Vector3i) -> Array[Vector3i]:
+func get_valid_adjacent_cells(point_position : Vector3i, include_self := false) -> Array[Vector3i]:
 	var grid_point = grid_map.point_map_by_grid_coords[point_position]
 	var result : Array[Vector3i]
+	if include_self:
+		result.append(point_position)
 	for potential_connection in [Vector3i(1, 0, 0), Vector3i(-1, 0, 0), Vector3i(0, 0, 1), Vector3i(0, 0, -1)]:
 		var real_position = point_position + potential_connection
 		if grid_point.connections.has(real_position):

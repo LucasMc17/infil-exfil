@@ -84,6 +84,7 @@ var live_units : Array[Unit]:
 				result.append(enemy)
 		return result
 
+# NOTE: There will probably be a separate player inventory node at some point. Also use a dictionary for quicker searching.
 ## All the keys within the player's team inventory.
 var player_keys : Array[DoorKey]
 

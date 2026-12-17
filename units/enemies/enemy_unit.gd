@@ -116,6 +116,14 @@ func lose_consciousness() -> void:
 	update_indicator()
 
 
+func search() -> void:
+	super()
+	for key : DoorKey in keys:
+		if !Level.current.player_keys.has(key):
+			Level.current.player_keys.append(key)
+	print(Level.current.player_keys)
+
+
 func _on_damage() -> void:
 	awareness.friendly_knowledge.lose_suppression()
 

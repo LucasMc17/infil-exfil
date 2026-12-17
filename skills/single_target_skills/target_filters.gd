@@ -12,6 +12,7 @@ enum FilterName {
 	COMBAT_SUITE,
 	## Combines the OFFENSE_SUITE with a restriction to SPOTTED_FRIENDLIES_ONLY, effecitvely making for offensive skills to be used by EnemyUnits.
 	ENEMY_OFFENSE_SUITE,
+
 	## Only [FriendlyUnit]s will be considered valid targets.
 	FRIENDLIES_ONLY,
 	## Only [EnemyUnit]s will be considered valid targets.
@@ -33,7 +34,11 @@ enum FilterName {
 	## Target will be considered valid only if they are not currently a captive of another unit.
 	NO_CAPTIVES,
 	## Target will be considered valid only if they are not incapacitated (dead or unconscious).
-	NO_INCAPACITATED
+	NO_INCAPACITATED,
+	## Targets will be considered valid only if they are incapacitated (dead or unconscious).
+	ONLY_INCAPACITATED,
+	## Targets will be considered valid only if they have not been previously searched.
+	ONLY_UNSEARCHED
 }
 
 ## Dictionary mapping the above [FilterName]s to their respective callable.
@@ -53,7 +58,9 @@ static var _FILTER_DICT : Dictionary[FilterName, Callable] = {
 	FilterName.IN_SIGHT_ONLY: _filter_in_sight_only,
 	FilterName.SPOTTED_FRIENDLIES_ONLY: _filter_spotted_friendlies_only,
 	FilterName.NO_CAPTIVES: _filter_no_captives,
-	FilterName.NO_INCAPACITATED: _filter_no_incapacitated
+	FilterName.NO_INCAPACITATED: _filter_no_incapacitated,
+	FilterName.ONLY_INCAPACITATED: _flter_only_incapacitated,
+	FilterName.ONLY_UNSEARCHED: _flter_only_unsearched
 }
 
 ## Applies a list of [FilterName]s to a list of potential targets and filters out all that fail any of the filters. Note that this is the one and only public method of this class.
@@ -147,3 +154,11 @@ static func _filter_no_captives(targeted : Unit, _targeter : Unit) -> bool:
 
 static func _filter_no_incapacitated(targeted : Unit, _targeter : Unit) -> bool:
 	return !targeted.is_incapacitated()
+
+
+static func _flter_only_incapacitated(targeted : Unit, _targeter : Unit) -> bool:
+	return targeted.is_incapacitated()
+
+
+static func _flter_only_unsearched(targeted : Unit, _targeter : Unit) -> bool:
+	return !targeted.searched
