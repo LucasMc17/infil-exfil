@@ -4,21 +4,26 @@ extends TextureButton
 
 ## The skill this button represents.
 var skill_res : Skill
+var index : int
 
 @onready var _label : Label = %Label
+@onready var _index_label : Label = %Index
 
 func _ready() -> void:
 	if skill_res:
 		_label.text = skill_res.name
 		refresh_affordability()
+	if index:
+		_index_label.text = str(index)
 
 
 ## Initialize the button with a skill, and create a number key shortcut for arming the skill.
-func build(skill : Skill, index : int) -> void:
-	if index < 10:
+func build(skill : Skill, i : int) -> void:
+	index = i
+	if i < 10:
 		shortcut = Shortcut.new()
 		var key_event := InputEventKey.new()
-		key_event.keycode = 48 + index as Key
+		key_event.keycode = 48 + i as Key
 		shortcut.events.append(key_event)
 	skill_res = skill
 
