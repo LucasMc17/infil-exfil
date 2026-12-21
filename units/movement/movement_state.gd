@@ -28,7 +28,6 @@ func enter(previous_state : State, ext : Dictionary):
 
 ## Internal function for handling the unit arriving at a point, not necessarily the final destination of the current movement. Custom behavior is typically accomplished by extending [_on_arrival_at_point], and NOT this function. However, this function can still be overridden if needed.
 func _arrive_at_point() -> void:
-	var old_pos = unit.board_position
 	unit.board_position = path.pop_front()
 	unit.check_for_detection()
 	if !path.is_empty():
@@ -44,8 +43,6 @@ func _arrive_at_point() -> void:
 			_handle_ghost_point()
 		unit.stop_moving()
 	_on_arrival_at_point()
-	# TODO: Move the firing of this signal to happen on any update to board position. Right?
-	Events.unit_moved.emit(unit, old_pos, unit.board_position)
 
 
 ## Internal function for updating the position of the unit's captive, if they have one.

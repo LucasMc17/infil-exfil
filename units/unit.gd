@@ -92,9 +92,11 @@ var is_moving := false
 ## The unit's position in terms of the NavigableGridMap's coordinate system.
 var board_position : Vector3i:
 	set(val):
+		var old_val = board_position
 		board_position = val
 		if self is EnemyUnit:
 			Events.request_update_unit_monitor.emit(self)
+		Events.unit_moved.emit(self, old_val, val)
 ## The full array of skills available to this unit, including their own, and those associated with their primary weapon.
 var all_skills : Array[Skill]:
 	get():
@@ -237,13 +239,11 @@ func take_captive(captured : Unit) -> void:
 	Events.unit_disabled.emit(captive)
 	Events.unit_taken_captive.emit(captive)
 	captive.position = _hostage_marker.global_position
-	var old_pos = captive.board_position
 	captive.board_position = board_position
 	captive.rotation.y = rotation.y
 	if captive is EnemyUnit:
 		captive.awareness.see_friendlies(self, true)
 		captive.awareness.friendly_knowledge.lose_suppression()
-	Events.unit_moved.emit(captured, old_pos, board_position)
 
 
 ## Runs when the unit releases their captive. Takes in a boolean representing whether or not the captive was killed before being released.
