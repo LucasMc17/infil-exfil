@@ -3,11 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://cqbkyhs6g8trq"
-valid=false
+path="res://.godot/imported/Minecraft - by BennyFonts1002 - from fontstruct.ttf-a629adff7a2028fa9d10d1ad06298d5c.fontdata"
 
 [deps]
 
-source_file="res://examples_dd3d/Minecraft - by BennyFonts1002 - from fontstruct.ttf"
+source_file="res://addons/examples_dd3d/Minecraft - by BennyFonts1002 - from fontstruct.ttf"
+dest_files=["res://.godot/imported/Minecraft - by BennyFonts1002 - from fontstruct.ttf-a629adff7a2028fa9d10d1ad06298d5c.fontdata"]
 
 [params]
 

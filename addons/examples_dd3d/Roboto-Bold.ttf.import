@@ -3,11 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://erdgllynwqkw"
-valid=false
+path="res://.godot/imported/Roboto-Bold.ttf-30837a3443eb50ef7afa03d7bbcecefa.fontdata"
 
 [deps]
 
-source_file="res://examples_dd3d/Roboto-Bold.ttf"
+source_file="res://addons/examples_dd3d/Roboto-Bold.ttf"
+dest_files=["res://.godot/imported/Roboto-Bold.ttf-30837a3443eb50ef7afa03d7bbcecefa.fontdata"]
 
 [params]
 

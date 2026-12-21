@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://bsqyf07uk2h5o" path="res://levels/test_levels/01/nav_zones/the_upstairs_2.tres" id="6_isis5"]
 [ext_resource type="Resource" uid="uid://dq6v0y444kvbn" path="res://levels/test_levels/01/nav_zones/the_little_hallway.tres" id="7_mf6dm"]
 [ext_resource type="PackedScene" uid="uid://dygqxfucs53hc" path="res://levels/geometry/debug_wall.tscn" id="7_xdsd3"]
+[ext_resource type="Script" uid="uid://vf4vn2t5cvqy" path="res://levels/lockable_doors/keys/door_key.gd" id="12_hame4"]
 
 [node name="Level" unique_id=1510169201 instance=ExtResource("1_b2wko")]
 
@@ -1590,8 +1591,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 4, 6)
 
 [node name="EnemyUnit" parent="Enemies" parent_id_path=PackedInt32Array(182952236) index="0" unique_id=1682874516 instance=ExtResource("3_v7ycg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -4)
+keys = Array[ExtResource("12_hame4")]([])
+combos = Array[ExtResource("12_hame4")]([])
+known_combinations = Array[ExtResource("12_hame4")]([])
 alarm_run_chance = 1.0
 
 [node name="EnemyUnit2" parent="Enemies" parent_id_path=PackedInt32Array(182952236) index="1" unique_id=353770401 instance=ExtResource("3_v7ycg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 1)
+keys = Array[ExtResource("12_hame4")]([])
+combos = Array[ExtResource("12_hame4")]([])
+known_combinations = Array[ExtResource("12_hame4")]([])
 alarm_run_chance = 1.0
