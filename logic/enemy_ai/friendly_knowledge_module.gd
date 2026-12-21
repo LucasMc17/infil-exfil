@@ -69,7 +69,7 @@ func is_aware_of(friendly : FriendlyUnit) -> bool:
 
 
 ## Handles all necessary updates to the friendly knowledge base upon seeing [FriendlyUnit]s.
-func handle_seen_friendlies(friendlies : Array[FriendlyUnit], should_skip_grace_period) -> void:
+func handle_seen_friendlies(friendlies : Array[FriendlyUnit], should_skip_grace_period, should_shout : bool) -> void:
 	for friendly in friendlies:
 		var friendly_id = friendly.get_instance_id()
 		if !sightings.has(friendly_id):

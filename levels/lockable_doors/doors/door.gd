@@ -60,7 +60,6 @@ func _ready() -> void:
 
 
 func can_unit_pass(unit : EnemyUnit) -> bool:
-	print(locking_mode)
 	if is_open:
 		return true
 	if locking_mode == LockingMode.MECHANICAL:

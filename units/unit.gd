@@ -242,7 +242,7 @@ func take_captive(captured : Unit) -> void:
 	captive.board_position = board_position
 	captive.rotation.y = rotation.y
 	if captive is EnemyUnit:
-		captive.awareness.see_friendlies(self, true)
+		captive.awareness.see_friendlies(self, true, false)
 		captive.awareness.friendly_knowledge.lose_suppression()
 
 

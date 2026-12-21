@@ -121,7 +121,6 @@ func search() -> void:
 	for key : DoorKey in keys:
 		if !Level.current.player_keys.has(key):
 			Level.current.player_keys.append(key)
-	print(Level.current.player_keys)
 
 
 func _on_damage() -> void:

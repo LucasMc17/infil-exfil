@@ -63,14 +63,15 @@ func alert():
 
 
 ## Runs when the unit visually acquires a player unit. Triggers an alarm phase and adds them to the targeted friendlies dict as necessary. Separate from the [_confirm_sighting] func which is responsible for confirming whether a previously spotted player unit is still in sight.
-func see_friendlies(friendlies : Variant, should_skip_grace_period := false) -> void:
+func see_friendlies(friendlies : Variant, should_skip_grace_period := false, should_shout := true) -> void:
 	var first_sighting = friendly_knowledge.has_none_in_sight
 	var friendlies_array : Array[FriendlyUnit]
 	if friendlies is FriendlyUnit:
 		friendlies_array = [friendlies]
 	else:
 		friendlies_array = friendlies
-	friendly_knowledge.handle_seen_friendlies(friendlies_array, should_skip_grace_period)
+	if should_shout:
+		friendly_knowledge.handle_seen_friendlies(friendlies_array, should_skip_grace_period, should_shout)
 	if !is_alarmed() or first_sighting:
 		unit.stop_moving()
 		alarm(should_skip_grace_period)
