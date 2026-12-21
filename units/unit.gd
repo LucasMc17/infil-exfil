@@ -237,12 +237,13 @@ func take_captive(captured : Unit) -> void:
 	Events.unit_disabled.emit(captive)
 	Events.unit_taken_captive.emit(captive)
 	captive.position = _hostage_marker.global_position
+	var old_pos = captive.board_position
 	captive.board_position = board_position
 	captive.rotation.y = rotation.y
 	if captive is EnemyUnit:
 		captive.awareness.see_friendlies(self, true)
 		captive.awareness.friendly_knowledge.lose_suppression()
-	Events.unit_moved.emit()
+	Events.unit_moved.emit(captured, old_pos, board_position)
 
 
 ## Runs when the unit releases their captive. Takes in a boolean representing whether or not the captive was killed before being released.

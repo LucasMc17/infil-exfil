@@ -47,7 +47,7 @@ var has_none_in_sight : bool:
 func _init(a : EnemyUnitAwarenessModule) -> void:
 	awareness = a
 	unit = awareness.unit
-	Events.unit_moved.connect(confirm_all_sightings)
+	Events.unit_moved.connect(func (_u, _o, _n): confirm_all_sightings())
 
 
 ## For each friendly the unit has seen within this alert phase, confirm they are still in sight. Useful when this unit moves and needs to recheck who they can see.[br]

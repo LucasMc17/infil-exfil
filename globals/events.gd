@@ -11,7 +11,7 @@ signal unit_activated(unit : Unit)
 signal unit_deactivated(unit : Unit)
 
 ## Signal emitted when a unit on either team moves for any reason.
-signal unit_moved()
+signal unit_moved(unit : Unit, old_pos : Vector3i, new_pos : Vector3i)
 
 ## Signal emitted when a unit on either team takes any action.
 signal unit_acted()
