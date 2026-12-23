@@ -298,6 +298,10 @@ func check_for_detection() -> void:
 	pass
 
 
+func has_key_for(_door : Door) -> bool:
+	return false
+
+
 ## Lifecycle hook which runs when the player turn ends.
 func _on_player_turn_ended() -> void:
 	pass

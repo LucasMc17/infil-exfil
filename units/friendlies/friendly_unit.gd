@@ -28,6 +28,13 @@ func activate():
 	Level.current.level_camera.fix_to_actor(self)
 
 
+func has_key_for(door : Door) -> bool:
+	for key : DoorKey in door.accepted_keys:
+		if Level.current.player_keys.has(key):
+			return true
+	return false
+
+
 func _on_seen_zone_seen_by_enemies(enemies: Array[EnemyUnit]) -> void:
 	DebugConsole.log("Friendly is Seen by Enemy/Enemies", 2)
 	for enemy : EnemyUnit in enemies:

@@ -16,15 +16,16 @@
 [ext_resource type="Script" uid="uid://cwyxyf1f6dmp3" path="res://skills/skill.gd" id="14_220ka"]
 [ext_resource type="Script" uid="uid://hwhxfr3na4w3" path="res://levels/soundscape/sound.gd" id="15_1tldt"]
 [ext_resource type="PackedScene" uid="uid://1e8oppgovxin" path="res://skills/single_target_skills/proximal_skills/search_body.tscn" id="16_1tldt"]
+[ext_resource type="PackedScene" uid="uid://bos5t60awoyay" path="res://skills/targetless_skills/open_door.tscn" id="17_74r1r"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_1tldt"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_c406u"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ipgw"]
 albedo_color = Color(0.27409065, 0.7122239, 0.12106868, 1)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_74r1r"]
-viewport_path = NodePath("DebugLabel/@SubViewport@33659")
+[sub_resource type="ViewportTexture" id="ViewportTexture_rk1d0"]
+viewport_path = NodePath("DebugLabel/@SubViewport@24568")
 
 [sub_resource type="Resource" id="Resource_oh6eq"]
 script = ExtResource("15_1tldt")
@@ -38,7 +39,7 @@ max_health_points = 1
 primary_weapon = ExtResource("3_dnhmq")
 
 [node name="UnitFlag" parent="." index="0" unique_id=710425423]
-texture = SubResource("ViewportTexture_1tldt")
+texture = SubResource("ViewportTexture_c406u")
 
 [node name="MeshInstance3D" parent="." index="1" unique_id=1987464459]
 surface_material_override/0 = SubResource("StandardMaterial3D_3ipgw")
@@ -47,7 +48,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_3ipgw")
 surface_material_override/0 = ExtResource("3_ikcby")
 
 [node name="DebugLabel" parent="." index="4" unique_id=607303816]
-texture = SubResource("ViewportTexture_74r1r")
+texture = SubResource("ViewportTexture_rk1d0")
 _text = "FRIENDLY UNIT
 Position: (x: {x}, y: {y}, z: {z})
 Current Movement: {movement_state}
@@ -92,6 +93,9 @@ visible_with_hostage = true
 metadata/_custom_type_script = "uid://cwyxyf1f6dmp3"
 
 [node name="SearchBody" parent="SkillMachine" parent_id_path=PackedInt32Array(397221885) index="10" unique_id=106517601 node_paths=PackedStringArray("user") instance=ExtResource("16_1tldt")]
+user = NodePath("../..")
+
+[node name="OpenDoor" parent="SkillMachine" parent_id_path=PackedInt32Array(397221885) index="11" unique_id=1914467112 node_paths=PackedStringArray("user") instance=ExtResource("17_74r1r")]
 user = NodePath("../..")
 
 [connection signal="seen_by_enemies" from="SeenZone" to="." method="_on_seen_zone_seen_by_enemies"]
