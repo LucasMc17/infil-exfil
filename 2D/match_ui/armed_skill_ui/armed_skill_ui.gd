@@ -1,6 +1,6 @@
 ## The slice of game UI related targeting, using or canceling an armed unit skill. Must be initiated with the [build] function before being shown to the user. 
 class_name ArmedSkillUI
-extends VBoxContainer
+extends MarginContainer
 
 ## The skill currently represented in the UI.
 var skill_res : Skill
@@ -10,6 +10,7 @@ var skill_res : Skill
 @onready var _confirm_button : Button = %ConfirmButton
 @onready var _targets_section : TargetsSection = %TargetsSection
 @onready var _surfaced_variables_holder : HBoxContainer = %SurfacedVariables
+@onready var _form_holder : Control = %FormHolder
 
 func _ready() -> void:
 	Events.recheck_skill_usability.connect(_on_recheck_skill_usability)
@@ -24,6 +25,9 @@ func build(skill : Skill) -> void:
 	if skill is TargetedSkill:
 		_targets_section.build(skill)
 	_targets_section.visible = skill is TargetedSkill
+
+	if skill is FormSkill:
+		_form_holder.add_child(skill.form.instantiate())
 
 	build_surfaced_variables()
 
@@ -43,6 +47,7 @@ func teardown() -> void:
 	_description_label.text = ''
 	_targets_section.teardown()
 	Utilities.clear_children(_surfaced_variables_holder)
+	Utilities.clear_children(_form_holder)
 
 
 func _on_cancel_button_pressed() -> void:

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bxauluaxpclh7"]
+
+[ext_resource type="Script" uid="uid://bfvnvp65oxww4" path="res://2D/match_ui/armed_skill_ui/forms/numpad_form.gd" id="1_5iwul"]
+
+[node name="NumpadForm" type="CenterContainer" unique_id=1557650209]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5iwul")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=690362723]
+layout_mode = 2
+columns = 3
+
+[node name="Button1" type="Button" parent="GridContainer" unique_id=656862956]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "1"
+
+[node name="Button2" type="Button" parent="GridContainer" unique_id=348490785]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "2"
+
+[node name="Button3" type="Button" parent="GridContainer" unique_id=1587486870]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "3"
+
+[node name="Button4" type="Button" parent="GridContainer" unique_id=1436029209]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "4"
+
+[node name="Button5" type="Button" parent="GridContainer" unique_id=1084783584]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "5"
+
+[node name="Button6" type="Button" parent="GridContainer" unique_id=1590080832]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "6"
+
+[node name="Button7" type="Button" parent="GridContainer" unique_id=202689564]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "7"
+
+[node name="Button8" type="Button" parent="GridContainer" unique_id=2139779744]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "8"
+
+[node name="Button9" type="Button" parent="GridContainer" unique_id=693642010]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "9"
+
+[node name="ButtonDelete" type="Button" parent="GridContainer" unique_id=107065239]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "D"
+
+[node name="Button0" type="Button" parent="GridContainer" unique_id=1122290657]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "0"
+
+[node name="ButtonEnter" type="Button" parent="GridContainer" unique_id=675202804]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+text = "E"

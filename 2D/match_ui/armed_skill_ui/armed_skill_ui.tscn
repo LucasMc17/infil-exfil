@@ -17,36 +17,45 @@ keycode = 4194309
 [sub_resource type="Shortcut" id="Shortcut_caxo1"]
 events = [SubResource("InputEventKey_caxo1")]
 
-[node name="ArmedSkillUI" type="VBoxContainer" unique_id=1804961802]
-anchors_preset = -1
-anchor_left = 0.3
-anchor_top = 1.0
-anchor_right = 0.7
+[node name="ArmedSkillUI" type="MarginContainer" unique_id=325976831]
+custom_minimum_size = Vector2(400, 0)
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 size_flags_vertical = 8
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 50
 script = ExtResource("1_g0rmj")
 
-[node name="NameLabel" type="Label" parent="." unique_id=1677279685]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=770710882]
+layout_mode = 2
+
+[node name="FormHolder" type="Control" parent="VBoxContainer" unique_id=259249238]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NameLabel" type="Label" parent="VBoxContainer" unique_id=1677279685]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Skill Name"
 horizontal_alignment = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=52760780]
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=52760780]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 
-[node name="HBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1397654214]
+[node name="HBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer" unique_id=1397654214]
 layout_mode = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/HBoxContainer" unique_id=286416792]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=286416792]
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.6
 
-[node name="DescriptionLabel" type="Label" parent="PanelContainer/HBoxContainer/ScrollContainer" unique_id=1383303928]
+[node name="DescriptionLabel" type="Label" parent="VBoxContainer/PanelContainer/HBoxContainer/ScrollContainer" unique_id=1383303928]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
@@ -54,30 +63,30 @@ size_flags_horizontal = 3
 text = "Skill description"
 autowrap_mode = 2
 
-[node name="SurfacedVariables" type="HBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1457250148]
+[node name="SurfacedVariables" type="HBoxContainer" parent="VBoxContainer/PanelContainer/HBoxContainer" unique_id=1457250148]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.4
 
-[node name="TargetsSection" parent="." unique_id=951546941 instance=ExtResource("2_vgs5q")]
+[node name="TargetsSection" parent="VBoxContainer" unique_id=951546941 instance=ExtResource("2_vgs5q")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1033949364]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1033949364]
 layout_mode = 2
 alignment = 1
 
-[node name="CancelButton" type="Button" parent="HBoxContainer" unique_id=1501893847]
+[node name="CancelButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1501893847]
 layout_mode = 2
 shortcut = SubResource("Shortcut_wqcmw")
 text = "Cancel"
 
-[node name="ConfirmButton" type="Button" parent="HBoxContainer" unique_id=1303727834]
+[node name="ConfirmButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1303727834]
 unique_name_in_owner = true
 layout_mode = 2
 shortcut = SubResource("Shortcut_caxo1")
 text = "Confirm"
 
-[connection signal="pressed" from="HBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
-[connection signal="pressed" from="HBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ConfirmButton" to="." method="_on_confirm_button_pressed"]

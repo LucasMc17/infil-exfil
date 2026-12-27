@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cniautyjekrpx"]
+
+[ext_resource type="Script" uid="uid://dcf1cg7kwydn0" path="res://skills/form_skills/form_skill.gd" id="1_f11hd"]
+[ext_resource type="PackedScene" uid="uid://bxauluaxpclh7" path="res://2D/match_ui/armed_skill_ui/forms/numpad_form.tscn" id="2_h3g0h"]
+
+[node name="InputDoorCode" type="Node" unique_id=1009077599]
+script = ExtResource("1_f11hd")
+form = ExtResource("2_h3g0h")
+metadata/_custom_type_script = "uid://dcf1cg7kwydn0"
