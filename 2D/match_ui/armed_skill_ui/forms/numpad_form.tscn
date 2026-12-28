@@ -2,86 +2,262 @@
 
 [ext_resource type="Script" uid="uid://bfvnvp65oxww4" path="res://2D/match_ui/armed_skill_ui/forms/numpad_form.gd" id="1_5iwul"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_5iwul"]
+device = -1
+keycode = 49
+unicode = 49
+
+[sub_resource type="InputEventKey" id="InputEventKey_kalyq"]
+device = -1
+keycode = 4194439
+unicode = 49
+
+[sub_resource type="Shortcut" id="Shortcut_5iwul"]
+events = [SubResource("InputEventKey_5iwul"), SubResource("InputEventKey_kalyq")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_opqkb"]
+device = -1
+keycode = 4194440
+unicode = 50
+
+[sub_resource type="InputEventKey" id="InputEventKey_e3bco"]
+device = -1
+keycode = 50
+unicode = 50
+
+[sub_resource type="Shortcut" id="Shortcut_e3bco"]
+events = [SubResource("InputEventKey_opqkb"), SubResource("InputEventKey_e3bco")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_aiplu"]
+device = -1
+keycode = 4194441
+unicode = 51
+
+[sub_resource type="InputEventKey" id="InputEventKey_ayubq"]
+device = -1
+keycode = 51
+unicode = 51
+
+[sub_resource type="Shortcut" id="Shortcut_p3asp"]
+events = [SubResource("InputEventKey_aiplu"), SubResource("InputEventKey_ayubq")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_p3asp"]
+device = -1
+keycode = 4194442
+unicode = 52
+
+[sub_resource type="InputEventKey" id="InputEventKey_l2s3g"]
+device = -1
+keycode = 52
+unicode = 52
+
+[sub_resource type="Shortcut" id="Shortcut_c5mr3"]
+events = [SubResource("InputEventKey_p3asp"), SubResource("InputEventKey_l2s3g")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_c5mr3"]
+device = -1
+keycode = 4194443
+unicode = 53
+
+[sub_resource type="InputEventKey" id="InputEventKey_tbdbu"]
+device = -1
+keycode = 53
+unicode = 53
+
+[sub_resource type="Shortcut" id="Shortcut_gwcxh"]
+events = [SubResource("InputEventKey_c5mr3"), SubResource("InputEventKey_tbdbu")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_gwcxh"]
+device = -1
+keycode = 4194444
+unicode = 54
+
+[sub_resource type="InputEventKey" id="InputEventKey_ssrqt"]
+device = -1
+keycode = 54
+unicode = 54
+
+[sub_resource type="Shortcut" id="Shortcut_u4lpw"]
+events = [SubResource("InputEventKey_gwcxh"), SubResource("InputEventKey_ssrqt")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_fx3lw"]
+device = -1
+keycode = 4194445
+unicode = 55
+
+[sub_resource type="InputEventKey" id="InputEventKey_u4lpw"]
+device = -1
+keycode = 55
+unicode = 55
+
+[sub_resource type="Shortcut" id="Shortcut_8gb3g"]
+events = [SubResource("InputEventKey_fx3lw"), SubResource("InputEventKey_u4lpw")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_nuvmw"]
+device = -1
+keycode = 4194446
+unicode = 56
+
+[sub_resource type="InputEventKey" id="InputEventKey_uy5ed"]
+device = -1
+keycode = 56
+unicode = 56
+
+[sub_resource type="Shortcut" id="Shortcut_kalyq"]
+events = [SubResource("InputEventKey_nuvmw"), SubResource("InputEventKey_uy5ed")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_8gb3g"]
+device = -1
+keycode = 4194447
+unicode = 57
+
+[sub_resource type="InputEventKey" id="InputEventKey_ry87s"]
+device = -1
+keycode = 57
+unicode = 57
+
+[sub_resource type="Shortcut" id="Shortcut_aiplu"]
+events = [SubResource("InputEventKey_8gb3g"), SubResource("InputEventKey_ry87s")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_hkue6"]
+device = -1
+keycode = 4194312
+
+[sub_resource type="InputEventKey" id="InputEventKey_sbn4e"]
+device = -1
+keycode = 4194308
+
+[sub_resource type="Shortcut" id="Shortcut_j8th1"]
+events = [SubResource("InputEventKey_hkue6"), SubResource("InputEventKey_sbn4e")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_kn5ey"]
+device = -1
+keycode = 4194438
+unicode = 48
+
+[sub_resource type="InputEventKey" id="InputEventKey_keon4"]
+device = -1
+keycode = 48
+unicode = 48
+
+[sub_resource type="Shortcut" id="Shortcut_hkue6"]
+events = [SubResource("InputEventKey_kn5ey"), SubResource("InputEventKey_keon4")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_v04f2"]
+device = -1
+keycode = 4194310
+
+[sub_resource type="InputEventKey" id="InputEventKey_bm5xy"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="Shortcut" id="Shortcut_keon4"]
+events = [SubResource("InputEventKey_v04f2"), SubResource("InputEventKey_bm5xy")]
+
 [node name="NumpadForm" type="CenterContainer" unique_id=1557650209]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 7.0
+offset_right = 1.0
+offset_bottom = 7.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5iwul")
 
-[node name="GridContainer" type="GridContainer" parent="." unique_id=690362723]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=591625720]
+layout_mode = 2
+
+[node name="Output" type="Label" parent="VBoxContainer" unique_id=1450262033]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=690362723]
 layout_mode = 2
 columns = 3
 
-[node name="Button1" type="Button" parent="GridContainer" unique_id=656862956]
+[node name="Button1" type="Button" parent="VBoxContainer/GridContainer" unique_id=656862956]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_5iwul")
 text = "1"
 
-[node name="Button2" type="Button" parent="GridContainer" unique_id=348490785]
+[node name="Button2" type="Button" parent="VBoxContainer/GridContainer" unique_id=348490785]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_e3bco")
 text = "2"
 
-[node name="Button3" type="Button" parent="GridContainer" unique_id=1587486870]
+[node name="Button3" type="Button" parent="VBoxContainer/GridContainer" unique_id=1587486870]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_p3asp")
 text = "3"
 
-[node name="Button4" type="Button" parent="GridContainer" unique_id=1436029209]
+[node name="Button4" type="Button" parent="VBoxContainer/GridContainer" unique_id=1436029209]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_c5mr3")
 text = "4"
 
-[node name="Button5" type="Button" parent="GridContainer" unique_id=1084783584]
+[node name="Button5" type="Button" parent="VBoxContainer/GridContainer" unique_id=1084783584]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_gwcxh")
 text = "5"
 
-[node name="Button6" type="Button" parent="GridContainer" unique_id=1590080832]
+[node name="Button6" type="Button" parent="VBoxContainer/GridContainer" unique_id=1590080832]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_u4lpw")
 text = "6"
 
-[node name="Button7" type="Button" parent="GridContainer" unique_id=202689564]
+[node name="Button7" type="Button" parent="VBoxContainer/GridContainer" unique_id=202689564]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_8gb3g")
 text = "7"
 
-[node name="Button8" type="Button" parent="GridContainer" unique_id=2139779744]
+[node name="Button8" type="Button" parent="VBoxContainer/GridContainer" unique_id=2139779744]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_kalyq")
 text = "8"
 
-[node name="Button9" type="Button" parent="GridContainer" unique_id=693642010]
+[node name="Button9" type="Button" parent="VBoxContainer/GridContainer" unique_id=693642010]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_aiplu")
 text = "9"
 
-[node name="ButtonDelete" type="Button" parent="GridContainer" unique_id=107065239]
+[node name="ButtonDelete" type="Button" parent="VBoxContainer/GridContainer" unique_id=107065239]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_j8th1")
 text = "D"
 
-[node name="Button0" type="Button" parent="GridContainer" unique_id=1122290657]
+[node name="Button0" type="Button" parent="VBoxContainer/GridContainer" unique_id=1122290657]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_hkue6")
 text = "0"
 
-[node name="ButtonEnter" type="Button" parent="GridContainer" unique_id=675202804]
+[node name="ButtonEnter" type="Button" parent="VBoxContainer/GridContainer" unique_id=675202804]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(25, 0)
 layout_mode = 2
+shortcut = SubResource("Shortcut_keon4")
 text = "E"

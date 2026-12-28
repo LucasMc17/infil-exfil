@@ -27,7 +27,11 @@ func build(skill : Skill) -> void:
 	_targets_section.visible = skill is TargetedSkill
 
 	if skill is FormSkill:
-		_form_holder.add_child(skill.form.instantiate())
+		var form = skill.form.instantiate()
+		form.wire_up(skill)
+		_form_holder.add_child(form)
+		_confirm_button.disabled = true
+		_confirm_button.visible = false
 
 	build_surfaced_variables()
 
@@ -48,6 +52,8 @@ func teardown() -> void:
 	_targets_section.teardown()
 	Utilities.clear_children(_surfaced_variables_holder)
 	Utilities.clear_children(_form_holder)
+	_confirm_button.disabled = false
+	_confirm_button.visible = true
 
 
 func _on_cancel_button_pressed() -> void:

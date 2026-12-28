@@ -1,14 +1,32 @@
 extends SkillForm
 
-@onready var one_button : Button = %Button1
-@onready var two_button : Button = %Button2
-@onready var three_button : Button = %Button3
-@onready var four_button : Button = %Button4
-@onready var five_button : Button = %Button5
-@onready var six_button : Button = %Button6
-@onready var seven_button : Button = %Button7
-@onready var eight_button : Button = %Button8
-@onready var nine_button : Button = %Button9
-@onready var zero_button : Button = %Button0
+@onready var output : Label = %Output
+
+@onready var num_buttons : Array[Button] = [%Button1, %Button2, %Button3, %Button4, %Button5, %Button6, %Button7, %Button8, %Button9]
 @onready var delete_button : Button = %ButtonDelete
 @onready var enter_button : Button = %ButtonEnter
+
+var input : String = "":
+	set(val):
+		input = val
+		if output:
+			output.text = input
+
+func _ready() -> void:
+	var i = 1
+	for button : Button in num_buttons:
+		button.pressed.connect(_add_digit.bind(i))
+		i += 1
+	
+	delete_button.pressed.connect(_remove_digit)
+	enter_button.pressed.connect(confirmed.emit.bind({"code": input}))
+
+
+func _add_digit(digit : int) -> void:
+	if input.length() < 4:
+		input += str(digit)
+
+
+func _remove_digit() -> void:
+	if input.length():
+		input = input.substr(0, input.length() - 1)

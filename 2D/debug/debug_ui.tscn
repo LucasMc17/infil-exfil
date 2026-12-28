@@ -47,6 +47,7 @@ anchor_right = 1.0
 offset_left = -40.0
 offset_bottom = 40.0
 grow_horizontal = 0
+focus_behavior_recursive = 1
 
 [node name="AlarmInspector" parent="HBoxContainer" unique_id=1063794726 instance=ExtResource("9_r01na")]
 layout_mode = 2
