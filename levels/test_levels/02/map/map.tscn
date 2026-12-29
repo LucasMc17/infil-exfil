@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dwexh0ukoidwd"]
+
+[ext_resource type="Script" uid="uid://bkvx4duap76xy" path="res://levels/map/map.gd" id="1_t4bpa"]
+
+[node name="Map" type="Node2D" unique_id=1789370672]
+script = ExtResource("1_t4bpa")
+
+[node name="MapCamera" type="Camera2D" parent="." unique_id=576388122]
+zoom = Vector2(0.5, 0.5)
+
+[node name="LayerHolder" type="Node2D" parent="." unique_id=691373296]
+
+[node name="UnitHolder" type="Node2D" parent="." unique_id=1936188460]

@@ -43,7 +43,6 @@ func rotate_focus(rot : float) -> void:
 
 func change_floor(floor_index : int) -> void:
 	if !floor_map.has(floor_index):
-		DebugConsole.warn("Attempted to change map floor to nonexistant index: " + str(floor_index))
 		return
 	for index in floor_map.keys():
 		var layer = floor_map[index]

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dygqxfucs53hc" path="res://levels/geometry/debug_wall.tscn" id="4_b0hvn"]
 [ext_resource type="Script" uid="uid://bp1pubml3l0d7" path="res://units/ai/directive/directive.gd" id="4_icpjx"]
 [ext_resource type="Script" uid="uid://c6ncfb6ch5khu" path="res://units/ai/directive/no_directive.gd" id="5_f6q2r"]
+[ext_resource type="Script" uid="uid://vf4vn2t5cvqy" path="res://levels/lockable_doors/keys/door_key.gd" id="8_5y3af"]
 
 [sub_resource type="Resource" id="Resource_oh6eq"]
 script = ExtResource("5_f6q2r")
@@ -1368,3 +1369,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 4, 0)
 [node name="EnemyUnit" parent="Enemies" parent_id_path=PackedInt32Array(182952236) index="0" unique_id=1392347874 instance=ExtResource("3_gc33w")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 9)
 unaware_base_directives = Array[ExtResource("4_icpjx")]([SubResource("Resource_oh6eq")])
+keys = Array[ExtResource("8_5y3af")]([])
+combos = Array[ExtResource("8_5y3af")]([])
+known_combinations = Array[ExtResource("8_5y3af")]([])

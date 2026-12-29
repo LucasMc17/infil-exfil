@@ -129,8 +129,6 @@ static func test_player_awareness(enemy : EnemyUnit) -> void:
 		if player.seen_zone.get_visibility_of_seen_zone(enemy.seen_zone):
 			enemy.awareness.player_aware = true
 			return
-	
-	print('not aware')
 	enemy.awareness.player_aware = false
 
 
@@ -183,6 +181,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	elif Input.is_action_just_pressed('force_exit'):
 		get_tree().quit()
+	
+	elif Input.is_action_just_pressed('return_to_launcher'):
+		Events.launcher_return_requested.emit()
 
 
 func make_sound(pos : Vector3i, sound_res : Sound, exclude : Array[EnemyUnit] = []) -> void:

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://brvoq4bdq3k87"]
+
+[ext_resource type="Script" uid="uid://4swcn1dnmucr" path="res://launch_shells/debug/debug_launch_menu.gd" id="1_3oe3a"]
+
+[node name="DebugLaunchMenu" type="Control" unique_id=554854277]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3oe3a")
+
+[node name="ButtonHolder" type="VBoxContainer" parent="." unique_id=74544902]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2

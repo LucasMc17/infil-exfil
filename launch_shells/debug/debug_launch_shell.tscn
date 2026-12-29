@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dtbau5mqkn0l4"]
+
+[ext_resource type="PackedScene" uid="uid://brvoq4bdq3k87" path="res://launch_shells/debug/debug_launch_menu.tscn" id="1_e47lg"]
+[ext_resource type="Script" uid="uid://b5n7f6xov731a" path="res://launch_shells/debug/debug_launch_shell.gd" id="1_v8lav"]
+
+[node name="DebugLaunchShell" type="Node" unique_id=32743184]
+script = ExtResource("1_v8lav")
+
+[node name="DebugLaunchMenu" parent="." unique_id=554854277 instance=ExtResource("1_e47lg")]

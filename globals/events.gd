@@ -19,6 +19,12 @@ signal unit_acted()
 ## Signal emitted when a unit speaks, adding a DialogLine scene to the level dialog layer.
 signal unit_spoke(unit : Unit, message : String)
 
+# Level Launching
+
+signal level_launch_requested(uid : String)
+
+signal launcher_return_requested()
+
 # Stealth
 
 ## Signal emitted when a player is spotted by an enemy, whether they have been previously spotted or not.
