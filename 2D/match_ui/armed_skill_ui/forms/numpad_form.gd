@@ -19,7 +19,7 @@ func _ready() -> void:
 		i += 1
 	
 	delete_button.pressed.connect(_remove_digit)
-	enter_button.pressed.connect(confirmed.emit.bind({"code": input}))
+	enter_button.pressed.connect(_confirm)
 
 
 func _add_digit(digit : int) -> void:
@@ -30,3 +30,7 @@ func _add_digit(digit : int) -> void:
 func _remove_digit() -> void:
 	if input.length():
 		input = input.substr(0, input.length() - 1)
+
+
+func _confirm() -> void:
+	confirmed.emit({"code": input})

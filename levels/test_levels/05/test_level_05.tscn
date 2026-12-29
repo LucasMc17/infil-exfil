@@ -33,6 +33,11 @@ script = ExtResource("9_h35ky")
 _end_point = Vector3(5, 0, -2)
 metadata/_custom_type_script = "uid://cvy611uxolcnt"
 
+[sub_resource type="Resource" id="Resource_6gu8k"]
+script = ExtResource("21_u84lx")
+combination = 1234
+metadata/_custom_type_script = "uid://dj1bdb4oy5q2c"
+
 [node name="Level" unique_id=1510169201 instance=ExtResource("1_bgn5r")]
 
 [node name="NavigableGridMap" parent="." index="4" unique_id=805823171]
@@ -1631,4 +1636,10 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 0
 locking_mode = 1
 accepted_keys = Array[ExtResource("19_v1ivi")]([ExtResource("20_g3ayk")])
 accepted_combination = null
+will_autoclose = true
+
+[node name="Door2" parent="Doors" parent_id_path=PackedInt32Array(1216826964) index="1" unique_id=422682802 instance=ExtResource("19_6ir7t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6, 0, 1)
+locking_mode = 2
+accepted_combination = SubResource("Resource_6gu8k")
 will_autoclose = true

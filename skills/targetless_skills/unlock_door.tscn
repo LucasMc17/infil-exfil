@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bos5t60awoyay"]
+
+[ext_resource type="Script" uid="uid://c21l3v6c1xbph" path="res://skills/targetless_skills/unlock_door.gd" id="1_i6qq5"]
+
+[node name="OpenDoor" type="Node" unique_id=1914467112]
+script = ExtResource("1_i6qq5")
+skill_name = "Unlock Door"
+description = "Unlock a locked door with the correct key."
+action_cost = 0

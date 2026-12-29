@@ -1,6 +1,5 @@
 @tool
 ## Holds all of the [NavZones] for a level and provides debug visuals for the [NavZones] within it. Also contains useful functions related to nav zones within a specific level.
-@icon("uid://bhw5hse8etfk0")
 class_name NavSystem
 extends Node3D
 

@@ -1,6 +1,5 @@
 @tool
 ## An extended [GridMap] designed to create a navigable map for A* to work with at first load.
-@icon("uid://bqon7kxufra4h")
 class_name NavigableGridMap
 extends GridMap
 
@@ -26,18 +25,6 @@ const PASSAGE := preload("uid://dnxq50dy3lyem")
 const TILE_PALETTE : Array[Tile] = [FLOOR, WALL, LADDER, ALARM, CORNER, DEAD_END, PASSAGE]
 
 @export_group("In Editor Debug")
-## The start path [GridMap] position for in editor debugging.[br][br]
-## This is only used in the editor to debug pathfinding.
-@export var debug_start_cell: Vector3i:
-	set(val):
-		debug_start_cell = val
-		_draw_debug_path(debug_start_cell, debug_end_cell)
-## The end path [GridMap] position for in editor debugging.[br][br]
-## This is only used in the editor to debug pathfinding.
-@export var debug_end_cell: Vector3i:
-	set(val):
-		debug_end_cell = val
-		_draw_debug_path(debug_start_cell, debug_end_cell)
 ## Enable/disable in editor debugging.[br][br]
 ## This is only used in the editor to debug pathfinding.
 @export var show_debug: bool = true
@@ -112,36 +99,6 @@ func enable_point(point_position : Vector3i) -> void:
 	astar.set_point_weight_scale(point, 1.0)
 
 
-## Function for drawing viable paths in the editor, for testing.
-func _draw_debug_path(start_pos : Vector3i, end_pos : Vector3i):
-	DebugDraw3D.clear_all()
-	if !show_debug: return
-
-	var path = find_path(start_pos, end_pos)
-	if astar.get_point_count() == 0: return
-	
-	var i: int = 0
-	points.resize(path.size())
-	
-	var temp: Vector3 = map_to_local(start_pos)
-	temp.y += 1
-	DebugDraw3D.draw_box.call_deferred(temp, Quaternion.IDENTITY, Vector3(1, 1, 1), Color.GREEN, true, INF)
-	temp = map_to_local(end_pos)
-	temp.y += 1
-	DebugDraw3D.draw_box.call_deferred(temp, Quaternion.IDENTITY, Vector3(1, 1, 1), Color.RED, true, INF)
-	
-	# Draw boxes: Green = start, Red = end, Yellow = all others
-	for next_point: Vector3 in path:
-		points[i] = map_to_local(next_point)
-		points[i].y += 1 # move debug the box up
-		if i > 0 and i < path.size() - 1: 
-			DebugDraw3D.draw_box.call_deferred(points[i], Quaternion.IDENTITY, Vector3(1, 1, 1), Color.YELLOW, true, INF)
-		i += 1
-
-	# draw point path for added effect
-	DebugDraw3D.draw_point_path.call_deferred(points, 0, 0.25, Color(0, 0, 0, 0), Color(0, 0, 0, 0), INF)
-
-
 ## Initializes the nav grid by creating all A* points and defining navigable connections based on their potential connections. Should be called once when the level is loaded.
 func setup_astar_grid() -> void:
 	var start_time = Time.get_ticks_msec()
@@ -214,13 +171,6 @@ func get_closest_point(pos : Vector3i, points_to_check : Array[Vector3i]) -> Var
 			result = point
 			result_path = path
 	return result
-
-
-## Debug function for highlighting a square in the grid.
-func paint_grid_square(grid_position: Vector3, color : Color):
-	var temp = grid_position
-	temp.y += 1
-	DebugDraw3D.draw_box.call_deferred(temp, Quaternion.IDENTITY, Vector3(0.9, 0.9, 0.9), color, true, INF)
 
 
 ## Returns the scene occupying a point, or Null if it is empty.
