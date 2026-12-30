@@ -61,6 +61,15 @@ func _ready():
 		seeing_zone.body_seen.connect(_on_seeing_zone_body_seen)
 
 
+func _exit_tree() -> void:
+	decision_director.free()
+	# TODO: Create a new class called LogicModule which inherits directly from Object and has a cleanup method we can overwrite. The inconsistency between classes that auto free and ones that must manually free also means we are definitely having some memory leakage here. If we cannot get them to consistently free automatically, we have to be really consistent with manually freeing them.
+	# NOTE: Ideally we would make these RefCounteds and then this would simply delete itself when all references disappeared. For some reason this has not been working for me yet. The reference count does not seem to drop when the unit is freed. At least some of the refs are connections to global signals, but at that point, freeing them would be pretty manual anyway if I had to manually disconnect those signals.
+	awareness.enemy_knowledge.free()
+	awareness.friendly_knowledge.free()
+	awareness.free()
+
+
 func check_for_detection() -> void:
 	DebugConsole.log("Checking for detection", 2)
 	seeing_zone.check_detection()

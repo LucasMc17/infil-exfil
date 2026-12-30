@@ -1,6 +1,6 @@
 ## Logic module for handling an individual enemy unit's awareness of the intruding friendlies. This operates in conjunction with the [EnemyTeamAwarenessModule] (which handles team-level awareness) to inform the overall alertness state of the enemy team.
 class_name EnemyUnitAwarenessModule
-extends Resource
+extends Object
 
 ## Signal emitted when the enemy's awareness is changed, either escalating or de-escalating.
 signal awareness_changed(old_awareness : AwarenessLevel, new_awareness : AwarenessLevel)
