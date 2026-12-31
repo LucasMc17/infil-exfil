@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://u3m4mtw1i1e6"]
+
+[ext_resource type="Script" uid="uid://bgviaq0aot4o0" path="res://skills/targetless_skills/close_door.gd" id="1_iljnq"]
+
+[node name="CloseDoor" type="Node" unique_id=70543503]
+script = ExtResource("1_iljnq")
+skill_name = "Close Door"
+action_cost = 0

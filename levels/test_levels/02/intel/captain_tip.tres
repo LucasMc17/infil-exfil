@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="GeneralIntel" format=3 uid="uid://v1eedxq0v0kt"]
+
+[ext_resource type="Script" uid="uid://daodxfay20c8t" path="res://levels/level_intel/general_intel.gd" id="1_j7o8p"]
+
+[resource]
+script = ExtResource("1_j7o8p")
+intel = "The Captain's office is on the top floor of the west building."
+dialog = "The captain's office is... on the top floor."
+metadata/_custom_type_script = "uid://daodxfay20c8t"

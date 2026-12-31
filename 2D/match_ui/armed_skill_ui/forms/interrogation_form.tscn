@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cwq8s7a0drkey"]
+
+[ext_resource type="Script" uid="uid://ds7fb1envgqid" path="res://2D/match_ui/armed_skill_ui/forms/interrogation_form.gd" id="1_t0fbe"]
+
+[node name="InterrogationForm" type="CenterContainer" unique_id=381489791]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t0fbe")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1386397378]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=179802263]
+layout_mode = 2
+text = "Tell me..."
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=2089371643]
+layout_mode = 2
+
+[node name="ObjectiveButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=1038553133]
+unique_name_in_owner = true
+layout_mode = 2
+text = "about {objective}."
+
+[node name="UsefulButton" type="Button" parent="VBoxContainer/VBoxContainer" unique_id=329922832]
+unique_name_in_owner = true
+layout_mode = 2
+text = "something useful."

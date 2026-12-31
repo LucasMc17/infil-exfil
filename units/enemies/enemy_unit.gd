@@ -21,6 +21,10 @@ static var ENEMY_YELL = FileReference.new('uid://beenh2i58pt2e')
 @export var combos : Array[DoorKeyCombination]
 ## The keys this unit has in their inventory, which they can use to access locked doors and which will be dropped on death or incapacitation.
 @export var known_combinations : Array[DoorKeyCombination]
+## The enemies intel clearance level. Enemies will have access to all intel on the current Level which has a clearance level equal to or lesser than their own.
+@export var intel_clearance := 1
+## Additional intel which this unit possesses about the current level, which is not shared by every other unit in the level. Individual clearance levels are irrelevant for this list.
+@export var intel : Array[LevelIntel]
 
 ## How likely the unit is to run for the alarm each turn when alarmed by the player's units.
 @export_range(0.0, 1.0, 0.01, "suffix:%") var alarm_run_chance := 0.5
@@ -31,6 +35,9 @@ var awareness := EnemyUnitAwarenessModule.new(self)
 var decision_director : DecisionDirectorModule
 ## Dictionary of skills usable by this enemy unit by name.
 var available_skills : Dictionary[String, Skill] = {}
+
+## Whether or not this unit has already revealed intel to the player under interrogation.
+var gave_info_to_player := false
 
 # Temporary vars to be reset at the end of next turn
 ## The unit which this unit was last blocked by when attempting to path to a specific point with no favorable alternate path.

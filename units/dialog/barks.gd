@@ -81,6 +81,48 @@ static var resumed_contact_lines : Array[String] = [
 static func get_resumed_contact_line(nav_zone : NavZone) -> String:
 	return resumed_contact_lines.pick_random().format({"nav_room": nav_zone.name, 'prep': nav_zone.preposition})
 
+static var refusal_lines : Array[String] = [
+	"Get the fuck off me!",
+	"My buddies are gonna kill you.",
+	"Just let me go, man.",
+	"Do what you gotta do.",
+	"Let me go!",
+	"Kiss my ass",
+	"I don't know, ok? Just let me go!",
+]
+
+static var initial_refusal_lines : Array[String] = [
+	"I'm not telling you shit!",
+	"I don't know anything!",
+	"They don't tell me anything!",
+	"I'm not saying a word to you.",
+	"I don't know what you expect me to tell you.",
+	"I'm not telling you a thing.",
+	"What do you want from me?",
+	"No way.",
+]
+
+static var follow_up_refusal_lines : Array[String] = [
+	"What else can I tell you?",
+	"What more do you want from me?",
+	"I don't know anything else, I swear!",
+	"Fuck it, that's all you're getting out of me.",
+	"Not enough for you? Go to hell.",
+	"I don't know, I don't know!",
+	"Just get off me already!",
+	"I told you what you wanted, let me go!",
+	"Come on, man...",
+	"Oh God..."
+]
+
+static func get_refusal_line(initial := false, follow_up := false) -> String:
+	var lines = refusal_lines.duplicate()
+	if initial:
+		lines.append_array(initial_refusal_lines)
+	if follow_up:
+		lines.append_array(follow_up_refusal_lines)
+	return lines.pick_random()
+
 
 # When should an enemy speak?
 # When moving to an alert phase from any other awareness state, if they are moving because they have themselves spotted an enemy.

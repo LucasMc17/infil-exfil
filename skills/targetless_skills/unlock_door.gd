@@ -8,7 +8,7 @@ func get_visibility() -> bool:
 		return false
 	if Level.current.nav_map.door_blocking.doors_by_position.has(user.board_position):
 		door = Level.current.nav_map.door_blocking.doors_by_position[user.board_position]
-		return  door.locking_mode != Door.LockingMode.COMBINATION and !door.is_open and door.is_locked
+		return door.locking_mode != Door.LockingMode.COMBINATION and !door.is_open and door.is_locked
 	else:
 		door = null
 	return false

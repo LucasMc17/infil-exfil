@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LocationIntel" format=3 uid="uid://mx0i0ui5j8rt"]
+
+[ext_resource type="Script" uid="uid://d0stpxsisnpmu" path="res://levels/level_intel/location_intel.gd" id="1_ey2jd"]
+
+[resource]
+script = ExtResource("1_ey2jd")
+location_name = "armory"
+location_position = Vector3i(-19, 0, 5)
+metadata/_custom_type_script = "uid://d0stpxsisnpmu"

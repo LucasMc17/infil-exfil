@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cpgf4tbsaymev"]
+
+[ext_resource type="Script" uid="uid://dory2rrykx3oy" path="res://skills/form_skills/interrogate.gd" id="1_uwkwg"]
+[ext_resource type="PackedScene" uid="uid://cwq8s7a0drkey" path="res://2D/match_ui/armed_skill_ui/forms/interrogation_form.tscn" id="2_pn6yu"]
+
+[node name="Interrogate" type="Node" unique_id=777270962]
+script = ExtResource("1_uwkwg")
+form = ExtResource("2_pn6yu")
+visible_with_hostage = true

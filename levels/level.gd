@@ -6,6 +6,9 @@ extends Node3D
 ## The currently active level.
 static var current : Level
 
+## The full list of intelligence tips relevant to this level.
+@export var intel : Array[LevelIntel]
+
 ## Logic module for handling the enemy's awareness of the player's units.
 var enemy_awareness := EnemyTeamAwarenessModule.new()
 ## The alarm system for this level.
@@ -225,6 +228,15 @@ func test_line_of_sight(start_position : Vector3, target_position : Vector3, exp
 		return collision and collision.collider == expected_target
 	else:
 		return collision and !collision.collider
+
+
+## Returns a piece of intel which is at the same or a lower level of clearance than the input, and which has not been previously told to the player.
+func get_valid_intel(clearance : int) -> Array[LevelIntel]:
+	var result : Array[LevelIntel] = []
+	for i in intel:
+		if !i.told and i.clearance <= clearance:
+			result.append(i)
+	return result
 
 
 func _on_skill_armed(skill : Skill) -> void:

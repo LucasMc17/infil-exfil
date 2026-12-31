@@ -4,7 +4,7 @@ extends EditorScript
 
 var DEBUG_FLOOR := load("uid://d1i1gcecs1k5t")
 var DEBUG_WALL := load("uid://dygqxfucs53hc")
-
+# TODO: It's time to optimize this script. it's still ultimately temporary, but on larger levels its slowing down saving and loading.
 # Called when the script is executed (using File -> Run in Script Editor).
 func _run() -> void:
 	var encountered := 0

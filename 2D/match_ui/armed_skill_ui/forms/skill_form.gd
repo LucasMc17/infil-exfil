@@ -1,5 +1,5 @@
 ## UI element representing a form that must be filled out before a skill can be used from the armed skill UI. Not all skills will have a form.
-class_name SkillForm 
+@abstract class_name SkillForm 
 extends Node
 
 ## Emitted when the form is completed by the player.

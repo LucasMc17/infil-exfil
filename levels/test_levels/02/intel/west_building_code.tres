@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CodeIntel" format=3 uid="uid://c58ch00heqwi6"]
+
+[ext_resource type="Script" uid="uid://c2la2kh4s6t2p" path="res://levels/level_intel/code_intel.gd" id="1_yvmcw"]
+
+[resource]
+script = ExtResource("1_yvmcw")
+code_description = "west building"
+metadata/_custom_type_script = "uid://c2la2kh4s6t2p"
