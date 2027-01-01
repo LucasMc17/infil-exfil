@@ -35,6 +35,14 @@ window/size/mode=3
 
 enabled=PackedStringArray("res://addons/debug_console/plugin.cfg", "res://addons/debug_label_3d/plugin.cfg", "res://addons/grid_map_chunks/plugin.cfg", "res://addons/nav_painter/plugin.cfg")
 
+[file_customization]
+
+folder_colors={
+"res://levels/": "teal",
+"res://logic/": "blue",
+"res://units/": "red"
+}
+
 [global_group]
 
 friendlies="The player's units under their direct control"

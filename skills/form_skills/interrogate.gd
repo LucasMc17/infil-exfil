@@ -29,7 +29,12 @@ func begin_use() -> void:
 		user.captive.speak(Barks.get_refusal_line(true))
 		return
 	else:
-		var intel = valid_intel.pick_random()
-		intel.told = true
-		user.captive.gave_info_to_player = true
-		user.captive.speak(intel.dialog_line) 
+		if Utilities.dice_roll(user.captive.answer_chance):
+			var intel = valid_intel.pick_random()
+			intel.told = true
+			user.captive.gave_info_to_player = true
+			user.captive.speak(intel.dialog_line) 
+			return
+		else:
+			user.captive.speak(Barks.get_refusal_line(true))
+			return

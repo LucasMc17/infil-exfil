@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://deeebxve85d7s" path="res://levels/lockable_doors/doors/door.tscn" id="5_qqm8v"]
 [ext_resource type="PackedScene" uid="uid://dq82m4fwucvxn" path="res://units/friendlies/friendly_classes/operative/operative.tscn" id="5_tkrfp"]
 [ext_resource type="PackedScene" uid="uid://bup8e1flyaj0p" path="res://units/enemies/enemy_unit.tscn" id="9_1icgt"]
-[ext_resource type="Script" uid="uid://vf4vn2t5cvqy" path="res://levels/lockable_doors/keys/door_key.gd" id="10_but68"]
 
 [node name="Level" unique_id=1510169201 instance=ExtResource("1_hi0q2")]
 intel = Array[ExtResource("2_qr3q2")]([ExtResource("3_1icgt"), ExtResource("4_but68"), ExtResource("5_a436e")])
@@ -8318,11 +8317,6 @@ transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 6.
 
 [node name="EnemyUnit" parent="Enemies" parent_id_path=PackedInt32Array(182952236) index="0" unique_id=127277956 instance=ExtResource("9_1icgt")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 3)
-keys = Array[ExtResource("10_but68")]([])
-combos = Array[ExtResource("10_but68")]([])
-known_combinations = Array[ExtResource("10_but68")]([])
-intel_clearance = 1
-intel = Array[ExtResource("10_but68")]([])
 
 [node name="Door" parent="Doors" parent_id_path=PackedInt32Array(1216826964) index="0" unique_id=1191162187 instance=ExtResource("5_qqm8v")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4, 0, 4)
