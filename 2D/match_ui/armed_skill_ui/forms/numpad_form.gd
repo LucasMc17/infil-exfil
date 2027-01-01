@@ -2,7 +2,7 @@ extends SkillForm
 
 @onready var output : Label = %Output
 
-@onready var num_buttons : Array[Button] = [%Button1, %Button2, %Button3, %Button4, %Button5, %Button6, %Button7, %Button8, %Button9]
+@onready var num_buttons : Array[Button] = [%Button0, %Button1, %Button2, %Button3, %Button4, %Button5, %Button6, %Button7, %Button8, %Button9]
 @onready var delete_button : Button = %ButtonDelete
 @onready var enter_button : Button = %ButtonEnter
 
@@ -13,7 +13,7 @@ var input : String = "":
 			output.text = input
 
 func _ready() -> void:
-	var i = 1
+	var i = 0
 	for button : Button in num_buttons:
 		button.pressed.connect(_add_digit.bind(i))
 		i += 1

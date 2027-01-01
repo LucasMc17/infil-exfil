@@ -28,5 +28,5 @@ func get_affordability() -> bool:
 
 func begin_use() -> void:
 	super()
-	if str(door.accepted_combination.combination) == input_code:
+	if str(door.accepted_combination.code) == input_code:
 		door.open(true)

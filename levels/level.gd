@@ -149,6 +149,7 @@ func _ready() -> void:
 				get_tree().quit()
 		)
 		current = self
+		_set_up_intel()
 		Events.level_loaded.emit()
 		for enemy in all_enemies:
 			test_player_awareness(enemy)
@@ -237,6 +238,14 @@ func get_valid_intel(clearance : int) -> Array[LevelIntel]:
 		if !i.told and i.clearance <= clearance:
 			result.append(i)
 	return result
+
+
+# TODO: When we get around to having a save/load system, there will need to be a separate version of this function which honors what was already saved in the file instead of re randomizing.
+## Sets up the randomized pieces of level intel.
+func _set_up_intel() -> void:
+	for i : LevelIntel in intel:
+		if i is CodeIntel and i.should_randomize:
+			i.code = Utilities.random_passcode(4, false, true)
 
 
 func _on_skill_armed(skill : Skill) -> void:

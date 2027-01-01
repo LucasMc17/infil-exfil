@@ -3,8 +3,31 @@
 class_name Utilities
 extends Object
 
-# Functions
-#region
+#region constants
+
+static var ALPHA = 'abcdefghijklmnopqrstuvwxyz'
+static var NUMERIC = '0123456789'
+static var ALPHANUMERIC = ALPHA + NUMERIC
+
+#endregion
+
+#region functions
+
+## Returns a randomized string of the given length. Can use alphabet characters, numbers, or both.
+static func random_passcode(length : int, use_alpha := true, use_numeric := true) -> String:
+	var result = ""
+	var character_pool : Array[String] = []
+	if !use_alpha and !use_numeric:
+		DebugConsole.error("Cannot generate passcode with no alphanumeric characters")
+		return result
+	if use_alpha:
+		character_pool.append_array(ALPHA.split())
+	if use_numeric:
+		character_pool.append_array(NUMERIC.split())
+	for i in range(length):
+		result += character_pool.pick_random()
+	return result
+
 
 ## Clears all the children of a node.
 static func clear_children(node : Node) -> void:
@@ -98,8 +121,7 @@ static func get_grid_map_plugin() -> GridMapEditorPlugin:
 
 #endregion
 
-# Classes
-#region
+#region classes
 
 #endregion
 

@@ -32,7 +32,7 @@ enum LockingMode {
 			notify_property_list_changed()
 
 @export var accepted_keys : Array[DoorKey]
-@export var accepted_combination : DoorKeyCombination
+@export var accepted_combination : CodeIntel
 
 @export_group("Autoclose")
 @export var will_autoclose := false:
